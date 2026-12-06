@@ -1,5 +1,7 @@
 # convertNewsProduct
 
+<i>This page was written by Claude.</i>
+
 Converts an old FeedLand news product, an OPML template, to the new kind, a single JSON file.
 
 ### How to run it

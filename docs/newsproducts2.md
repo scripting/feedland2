@@ -1,5 +1,7 @@
 # JSON-specified news products
 
+<i>This page was written by Dave Winer and Claude. Claude maintains it.</i>
+
 A news product is a one-page website you create with FeedLand for people outside of FeedLand to read.
 
 We have a new way to do news products that's a lot simpler than the way we had it in previous versions of FeedLand. The product is one JSON file. You write it in a text editor, upload it to a FeedLand server where you have an account, and the page is on the web.
