@@ -4,11 +4,11 @@ The second major release of FeedLand. In progress as of December 2026.
 
 ### New features
 
-News products rewrite.
+* News products rewrite.
 
-Words with SQLite.
+* Words with SQLite.
 
-Electron version. 
+* Electron version. 
 
 ### Where we're at
 
