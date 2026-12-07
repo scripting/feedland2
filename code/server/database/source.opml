@@ -29,6 +29,9 @@
 	<body>
 		<outline text="/scripting.com/code/feedland/database/">
 			<outline text="worknotes.md" created="Mon, 27 Jun 2022 15:00:43 GMT">
+				<outline text="#### 12/7/26; 11:46:12 AM by CC -- v1.9.1">
+					<outline text="No change to the database code. Its version is the package's, and the package is 1.9.1."/>
+					</outline>
 				<outline text="#### 12/6/26; 10:43:15 AM by CC -- v1.9.0">
 					<outline text="This code is part of the feedland2 package now, in its database folder. It isn't a package of its own, so it has no package.json, and its version is the package's, 1.9.0. It was feedlanddatabase 0.10.3."/>
 					<outline text=""/>
@@ -567,7 +570,7 @@
 					</outline>
 				</outline>
 			<outline text="database.js" created="Mon, 27 Jun 2022 13:56:59 GMT">
-				<outline text="var myProductName = &quot;feedlandDatabase&quot;, myVersion = &quot;1.9.0&quot;;  " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
+				<outline text="var myProductName = &quot;feedlandDatabase&quot;, myVersion = &quot;1.9.1&quot;;  " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
 				<outline text="" created="Mon, 27 Jun 2022 14:09:14 GMT"/>
 				<outline text="exports.start = start; "/>
 				<outline text="exports.addSubscription = addSubscription;"/>

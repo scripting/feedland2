@@ -1243,6 +1243,7 @@ function getPageScript () { //the times, written in the reader's own zone, the w
 			setTimes ();
 			setInterval (setTimes, 60000);
 			$(".divOpmlLink").tooltip ();
+			hitCounter (); //12/7/26 by CC -- count the page at counters.scripting.com, as the old page, riverclient, did at the end of its startup; hitCounter is in the shared code.js the page loads
 			$(".divRiverContent .nav-tabs a").click (function () {
 				setOpmlLink ($(this).attr ("data-urlopml"), $(this).attr ("data-listname"));
 				});

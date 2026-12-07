@@ -1,3 +1,9 @@
+#### 12/7/26 by CC -- 1.9.1
+
+A news product's page calls hitCounter when it opens, so it's counted at counters.scripting.com. The old page, riverclient, called it at the end of its startup, and the call was left out when the page was rewritten to be made by the server. Dave found it when his converted products didn't show up in the counters.
+
+It's called with no params, as the old page called it, so what's counted is the address the reader is at. A product with a domain of its own counts as that domain.
+
 #### 12/6/26 by CC -- 1.9.0
 
 The package is feedland2 now, and it's self-contained: the database code, which was the feedlanddatabase package, is a folder in this one, database. There's one package to install and one version number. A server moves to it by naming feedland2 where it named feedland, in its package.json and in the line of its app that loads it.

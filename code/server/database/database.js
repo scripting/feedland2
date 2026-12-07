@@ -1,4 +1,4 @@
-var myProductName = "feedlandDatabase", myVersion = "1.9.0";  
+var myProductName = "feedlandDatabase", myVersion = "1.9.1";  
 
 exports.start = start; 
 exports.addSubscription = addSubscription;

@@ -17,6 +17,11 @@
 	<body>
 		<outline text="/scripting.com/code/feedland/server/">
 			<outline text="worknotes.md" created="Sun, 03 Jul 2022 17:00:43 GMT">
+				<outline text="#### 12/7/26; 11:46:12 AM by CC -- 1.9.1">
+					<outline text="A news product's page calls hitCounter when it opens, so it's counted at counters.scripting.com. The old page, riverclient, called it at the end of its startup, and the call was left out when the page was rewritten to be made by the server. Dave found it when his converted products didn't show up in the counters."/>
+					<outline text=""/>
+					<outline text="It's called with no params, as the old page called it, so what's counted is the address the reader is at. A product with a domain of its own counts as that domain."/>
+					</outline>
 				<outline text="#### 12/6/26; 10:43:15 AM by CC -- 1.9.0">
 					<outline text="The package is feedland2 now, and it's self-contained: the database code, which was the feedlanddatabase package, is a folder in this one, database. There's one package to install and one version number. A server moves to it by naming feedland2 where it named feedland, in its package.json and in the line of its app that loads it."/>
 					<outline text=""/>
@@ -426,7 +431,7 @@
 					<outline text="&quot;name&quot;: &quot;feedland2&quot;,"/>
 					<outline text="&quot;description&quot;: &quot;The top level of the FeedLand server, the source code for the NPM feedland package.&quot;," created="Sun, 22 Jan 2023 15:46:22 GMT"/>
 					<outline text="&quot;author&quot;: &quot;Dave Winer &lt;dave@scripting.com&gt;&quot;,"/>
-					<outline text="&quot;version&quot;: &quot;1.9.0&quot;,"/>
+					<outline text="&quot;version&quot;: &quot;1.9.1&quot;,"/>
 					<outline text="&quot;license&quot;: &quot;GPLV2&quot;," created="Wed, 18 Jan 2023 17:19:16 GMT"/>
 					<outline text="&quot;main&quot;: &quot;feedland.js&quot;,"/>
 					<outline text="&quot;files&quot;: [" created="Thu, 24 Feb 2022 17:55:44 GMT">
@@ -472,7 +477,7 @@
 					</outline>
 				</outline>
 			<outline text="feedland.js" created="Thu, 17 Feb 2022 14:26:38 GMT">
-				<outline text="const myVersion = &quot;1.9.0&quot;, myProductName = &quot;feedland&quot;; " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
+				<outline text="const myVersion = &quot;1.9.1&quot;, myProductName = &quot;feedland&quot;; " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
 				<outline text="" created="Wed, 18 Jan 2023 17:15:50 GMT"/>
 				<outline text="exports.start = start; //1/18/23 by DW"/>
 				<outline text="" created="Wed, 24 Nov 2021 15:06:21 GMT"/>
@@ -6086,6 +6091,9 @@
 						<outline text="12/5/26; 11:09:53 AM by CC">
 							<outline text="When the reader clicks a tab the XML button changes to that tab's list, and it has the tooltip the old page had."/>
 							</outline>
+						<outline text="12/7/26; 11:46:12 AM by CC">
+							<outline text="The page calls hitCounter when it opens. The old page did, at the end of its startup; the new page left it out, so Dave's converted products weren't in counters.scripting.com."/>
+							</outline>
 						</outline>
 					<outline text=""/>
 					<outline text="/*  11/2/26 by CC -- an item's time is getFeedlandTimeString's text, &quot;3">
@@ -6173,6 +6181,7 @@
 							<outline text="setTimes ();"/>
 							<outline text="setInterval (setTimes, 60000);"/>
 							<outline text="$(&quot;.divOpmlLink&quot;).tooltip ();"/>
+							<outline text="hitCounter (); //12/7/26 by CC -- count the page at counters.scripting.com, as the old page, riverclient, did at the end of its startup; hitCounter is in the shared code.js the page loads"/>
 							<outline text="$(&quot;.divRiverContent .nav-tabs a&quot;).click (function () {">
 								<outline text="setOpmlLink ($(this).attr (&quot;data-urlopml&quot;), $(this).attr (&quot;data-listname&quot;));"/>
 								<outline text="});"/>
