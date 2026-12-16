@@ -45,8 +45,8 @@
 	"flUpdateFeedsInBackground": true,
 	"minSecsBetwFeedChecks": 15,
 	
-	"productName": "FeedLand",
-	"productNameForDisplay": "FeedLand",
+	"productName": "FeedLand 2",
+	"productNameForDisplay": "FeedLand 2",
 	
 	"urlServerHomePageSource": "http://scripting.com/code/feedland/home/index.html",
 	
