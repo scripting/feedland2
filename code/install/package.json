@@ -1,0 +1,16 @@
+{
+	"name": "feedlandShell",
+	"version": "0.5.0",
+	"author": "Dave Winer <dave@scripting.com>",
+	"license": "GPLV2",
+	"main": "feedland.js",
+	"files": [
+		],
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/scripting/feedland2"
+		},
+	"dependencies" : {
+		"feedland2": "*"
+		} 
+	}
