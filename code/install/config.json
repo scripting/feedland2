@@ -48,7 +48,7 @@
 	"productName": "FeedLand 2",
 	"productNameForDisplay": "FeedLand 2",
 	
-	"urlServerHomePageSource": "http://scripting.com/code/feedland/home/index.html",
+	"urlServerHomePageSource": "https://s3.amazonaws.com/scripting.com/code/feedland/home/dev/index.html",
 	
 	"flUseRiverCache": true,
 	"ctSecsLifeRiverCache": 300,
