@@ -1,0 +1,171 @@
+.divNewsProductsPage { /*the Reading lists page's width and type size, from readinglists.css*/
+	width: 600px;
+	margin-left: auto;
+	margin-right: auto;
+	margin-bottom: 400px;
+	}
+.divNewsProductsPage table {
+	font-size: 18px;
+	}
+.divNewsProductsPage td {
+	white-space: nowrap;
+	}
+.divNewsProductsPage .divExplainText { /*room between the explain text and the table; Dave, 11/8/26*/
+	margin-bottom: 32px;
+	}
+.divNewsProductsButtons .spNewsProductsNone { /*when there are no products, at the left of the New product button, on its line*/
+	float: left;
+	line-height: 30px;
+	font-size: 16px;
+	color: #555;
+	}
+.divNewsProductsButtons { /*New product, under the list, its right edge on the trashcan's, which sits inside the table's last cell; room over it so an empty table shows as empty space*/
+	text-align: right;
+	margin-top: 18px;
+	padding-right: 14px;
+	}
+.divNewsProductsPage [data-toggle="tooltip"], .divNewsProductDialog [data-toggle="tooltip"] { /*anything with a tooltip gets the pointer; Dave, 11/8/26*/
+	cursor: pointer;
+	}
+.tooltip { /*above the editor dialog (z 1045), so the page's tooltips, FeedLand's own, work inside it too; Bootstrap puts them at 1030, under a modal*/
+	z-index: 1060;
+	}
+.tableNewsProducts .spNewsProductEdit { /*"(Edit)" after the name, the feed info page's (spFeedCategoriesEditButton in viewfeedpage.css); Dave, 11/8/26: "better than the pencil icon"*/
+	margin-left: 5px;
+	font-size: 14px;
+	cursor: pointer;
+	}
+.tableNewsProducts .aNewsProductDelete { /*light gray, the same as the trashcan in the editor's Tabs rows; it's a link, so the link blue has to be overridden. Dave, 11/8/26*/
+	color: #aaa;
+	font-size: 15px;
+	}
+.tableNewsProducts .aNewsProductDelete:hover {
+	color: #777;
+	text-decoration: none;
+	}
+.tableNewsProducts .tdNewsProductDelete {
+	width: 24px;
+	text-align: center;
+	}
+.tableNewsProducts .thNewsProductTabs { /*the columns keep their widths whether the table has rows or not*/
+	width: 60px;
+	}
+.tableNewsProducts .thNewsProductWhen {
+	width: 110px;
+	}
+.tableNewsProducts .thNewsProductDelete {
+	width: 24px;
+	}
+
+.divNewsProductDialog .modal { /*under the alert dialog, which was made when the page loaded and so comes before this one on the page; without this it opens behind*/
+	z-index: 1045;
+	}
+.divNewsProductDialog .divPrefs p { /*the sentence at the top of a pane sits inside the fields' edges, with air under it; Dave, 11/8/26*/
+	padding-left: 24px;
+	padding-right: 24px;
+	margin-bottom: 26px;
+	}
+.divNewsProductDialog #idNewsProductTabs p { /*the same room above the table of tabs as below it*/
+	margin-bottom: 20px;
+	}
+.divNewsProductDialog .divPrefs .clearfix { /*more room between the rows than Settings has, and room after the last one before the footer*/
+	margin-bottom: 22px;
+	}
+.divNewsProductDialog .divPrefs {
+	padding-bottom: 10px;
+	}
+.divNewsProductDialog .modal-footer .btn { /*the alert and confirm dialogs' buttons: 70 wide, 15 apart*/
+	width: 70px;
+	margin-left: 0;
+	margin-right: 15px;
+	}
+.divNewsProductDialog .modal-footer .btnNewsProductExport { /*Export... at the left of the footer, opposite Cancel and OK; Dave's placement, 11/9/26*/
+	float: left;
+	margin-right: 0;
+	}
+.divNewsProductsButtons .btn + .btn { /*Import... and New product, side by side under the list*/
+	margin-left: 10px;
+	}
+.divNewsProductDialog #idNewsProductAdvanced label { /*a narrower label column, so the boxes start farther left and end where the Basic fields end: 90 + 8 + 570 = 668, the Basic row's 130 + 8 + 530*/
+	width: 90px;
+	}
+.divNewsProductDialog #idNewsProductAdvanced textarea {
+	width: 570px;
+	}
+.tableNewsProductTabs { /*the Tabs pane's rows, laid out like Drummer's attribute editor: a box, a box, a trashcan; the first box starts where the sentence above starts, the trashcan ends where its longest line ends (15px short of the margin)*/
+	width: calc(100% - 48px - 15px);
+	margin-left: 24px;
+	margin-bottom: 0;
+	}
+.tableNewsProductTabs .tdNewsProductSource {
+	width: 100%;
+	}
+.tableNewsProductTabs td {
+	border: none;
+	padding: 0;
+	vertical-align: middle;
+	}
+.divDialogElements .tableNewsProductTabs input { /*the type size of the Settings dialog's fields; the height comes from divDialogElements input*/
+	font-size: 16px;
+	margin: 5px;
+	}
+.divDialogElements .tableNewsProductTabs td:first-child input {
+	margin-left: 0;
+	}
+.tableNewsProductTabs .inputNewsProductTabTitle {
+	width: 200px;
+	}
+.tableNewsProductTabs .inputNewsProductSource {
+	width: calc(100% - 10px);
+	box-sizing: border-box;
+	}
+.tableNewsProductTabs .spNewsProductChooseCategories { /*"(Edit)" after the category box, the feed info page's; opens the checklist of categories*/
+	margin-left: 5px;
+	font-size: 14px;
+	cursor: pointer;
+	white-space: nowrap;
+	}
+.tableNewsProductTabs .aNewsProductRemoveTab { /*light gray, the attributes dialog's trashcan, Dave's call; the link blue was "way the wrong color"*/
+	color: #aaa;
+	font-size: 15px;
+	margin-left: 6px;
+	line-height: 32px;
+	}
+.tableNewsProductTabs .aNewsProductRemoveTab:hover {
+	color: #777;
+	text-decoration: none;
+	}
+.divNewsProductTabsButtons { /*the plus, under the rows at the left, where Drummer's attribute editor has it*/
+	text-align: left;
+	margin-top: 20px;
+	padding-left: 24px;
+	}
+.divNewsProductDialog .btnNewsProductAddTab { /*Drummer's attribute editor's plus: 1.5em of text plus the button's padding; starts where the boxes start*/
+	width: 1.5em;
+	box-sizing: content-box;
+	margin-left: 0;
+	}
+
+.divTabCategoriesDialog .modal { /*the checklist of categories for a tab: the feed info page's categories dialog (divCategoriesDialog in misc.css), wider so the names go three across, and above the editor (z 1045) and under the tooltips (1060); lower than the editor's top (10%), so it reads as sitting on the editor rather than in its place*/
+	width: 480px;
+	z-index: 1055;
+	}
+.divTabCategoriesDialog .modal.fade.in { /*Bootstrap's own .modal.fade.in puts a dialog at 10%, so the override has to name those classes too*/
+	top: 20%;
+	}
+.divTabCategoriesDialog .tableForCategories td.tdCatstring { /*room between the three columns*/
+	padding-right: 22px;
+	white-space: nowrap;
+	}
+.divTabCategoriesDialog .tableForCategories td input {
+	margin-top: 0;
+	}
+.divTabCategoriesDialog .divCategoriesNone {
+	font-size: 16px;
+	margin-left: 35px;
+	}
+.divTabCategoriesDialog .modal-footer .btn { /*Cancel and OK as in the editor: 70 wide, 15 apart*/
+	width: 70px;
+	margin-left: 0;
+	margin-right: 15px;
+	}

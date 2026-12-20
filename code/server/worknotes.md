@@ -1,3 +1,13 @@
+#### 12/19/26 by CC -- 1.9.3
+
+The server tells the page which database it runs, SQLite or MySQL, in a new macro, databaseName. The Server versions dialog said MySQL on a SQLite server.
+
+When flCheckZeroSubsFeeds is false, a feed nobody is subscribed to isn't read when an rssCloud ping comes in for it. handleRssCloudPing calls the database's new checkFeedAfterCloudPing. See the database worknotes for the rest of that change, and for the hotlist and feed search fix.
+
+#### 12/19/26 by CC -- 1.9.2
+
+The river works for a user with more than 500 feeds on SQLite. The change is in the database code, see its worknotes.
+
 #### 12/7/26 by CC -- 1.9.1
 
 A news product's page calls hitCounter when it opens, so it's counted at counters.scripting.com. The old page, riverclient, called it at the end of its startup, and the call was left out when the page was rewritten to be made by the server. Dave found it when his converted products didn't show up in the counters.

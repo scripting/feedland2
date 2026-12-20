@@ -1,0 +1,184 @@
+.divEditorSection {
+	width: 600px;
+	margin-left: auto;
+	margin-right: auto;
+	opacity: 0.7;
+	}
+.divBodyEditorContainer {
+	}
+.spLeadingQuestion {
+	font-size: 18px;
+	font-weight: bold;
+	line-height: 135%;
+	cursor: pointer;
+	color: #777777;
+	min-height: 18px;
+	}
+.spSaveStatus {
+	font-size: 12px;
+	padding-top: 4px;
+	padding-right: 1px;
+	float: right;
+	color: black;
+	}
+.divBodyEditor {
+	border: 1px solid silver;
+	padding-left: 6px;
+	padding-right: 6px;
+	font-family: "Ubuntu";
+	font-size: 16px;
+	letter-spacing: 0.01rem;
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1.4;
+	min-height: 5em;
+	}
+.divBodyEditor blockquote, .divBodyEditor blockquote p {
+	font-size: inherit;
+	}
+.divStuffThatsHiddenWhenNotActive {
+	visibility: hidden;
+	}
+.divStuffThatsHiddenWhenNotActive .divButtons {
+	float: right;
+	}
+.divEditorSection :focus, :visited:focus {
+	border-color: rgba(82, 168, 236, 0.8);
+	outline: 0;
+	outline: thin dotted \9;
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075), 0 0 8px rgba(82, 168, 236, 0.6);
+	
+	background-color: white;
+	
+	}
+.emoji {
+	width: 1.4em;
+	height: 1.4em;
+	display: inline-block;
+	margin-bottom: 0;
+	}
+.divPostButton {
+	margin-top: 5px;
+	float: right;
+	}
+.btnPost {
+	width: 95px;
+	margin-left: 5px;
+	}
+.faRedColor {
+	color: darkred;
+	}
+.faGreenColor {
+	color: green;
+	}
+
+.divEditButtonsDisabled {
+	opacity: 0.5;
+	}
+
+.divEditboxContainer { /* 11/7/22 by DW */
+	width: 620px;
+	margin-left: auto;
+	margin-right: auto;
+	padding-top: 10px;
+	border: 1px solid silver;
+	margin-top: 20px;
+	margin-bottom: 20px;
+	}
+
+/* title, link, enclosure section -- 4/1/23 by DW */
+	.divTitleLinkEnclosure {
+		min-height: 40px;
+		margin-top: 5px;
+		}
+	.divToggleLine  {
+		font-size: 16px;
+		}
+	.divToggleLine .divWedge {
+		display: table-cell;
+		font-size: 16px;
+		width: 15px;
+		}
+	.divToggleLine .divWedgePrompt {
+		display: table-cell;
+		font-size: 14px;
+		padding-top: 6px;
+		cursor: pointer;
+		}
+	.divEditBoxes {
+		display: none;
+		visibility: hidden;
+		margin-top: 20px;
+		margin-bottom: 10px;
+		}
+	.darkCaretColor {
+		color: black;
+		opacity: .5;
+		}
+	.lightCaretColor {
+		color: black;
+		opacity: .2;
+		}
+	.divUrlBox label.right {
+		font-size: 14px;
+		text-align: right;
+		float: left;
+		width: 90px;
+		margin-right: 7px;
+		margin-top: 3px;
+		}
+	.divUrlBox {
+		font-size: 16px;
+		}
+	.divUrlBox input {
+		}
+	.divUrlBox input[type="text"] {
+		display: table-cell;
+		font-size: 14px;
+		padding: 5px;
+		width: 30em;
+		height: 28px;
+		vertical-align: middle;
+		}
+	
+	.spCharCount, .spXmlIcon {
+		font-size: 14px;
+		padding-top: 7px;
+		padding-left: 7px;
+		padding-right: 3px;
+		}
+	.spXmlIcon a {
+		color: orange;
+		}
+
+/* styles for tablet -- 7/16/23 by DW */
+	@media only screen 
+	and (min-device-width : 481px) 
+	and (max-device-width : 768px) {
+		.divEditboxContainer {
+			width: 90%;
+			margin-left: auto;
+			margin-right: auto;
+			}
+		.divEditorSection {
+			width: 90%;
+			margin-left: auto;
+			margin-right: auto;
+			}
+		.divUrlBox input[type="text"] {
+			}
+		.divUrlBox label.right {
+			width: 35px;
+			}
+		.spLeadingQuestion {
+			font-size: 15px;
+			}
+		.divBodyEditor {
+			font-size: 14px;
+			}
+		.divEditBoxes {
+			width: 80%;
+			margin-left: auto;
+			margin-right: auto;
+			}
+		}

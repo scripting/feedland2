@@ -1,4 +1,4 @@
-var myProductName = "feedlandDatabase", myVersion = "1.9.1";  
+var myProductName = "feedlandDatabase", myVersion = "1.9.3";  
 
 exports.start = start; 
 exports.addSubscription = addSubscription;
@@ -6,6 +6,7 @@ exports.deleteSubscription = deleteSubscription;
 exports.getUserSubcriptions = getUserSubcriptions;
 exports.checkFeedAndItems = checkFeedAndItems;
 exports.checkOneFeed = checkOneFeed;
+exports.checkFeedAfterCloudPing = checkFeedAfterCloudPing; //12/19/26 by CC
 exports.processSubscriptionList = processSubscriptionList;
 exports.updateNextFeedIfReady = updateNextFeedIfReady;
 exports.getUpdatedFeed = getUpdatedFeed;
@@ -1478,6 +1479,32 @@ function checkOneFeed (feedUrl, callback) {
 			}
 		});
 	}
+function checkFeedAfterCloudPing (feedUrl, callback) { //12/19/26 by CC -- an rssCloud ping came in for the feed, read it, unless nobody is subscribed and we don't check such feeds
+	if (config.flCheckZeroSubsFeeds) {
+		checkOneFeed (feedUrl, callback);
+		}
+	else {
+		const sqltext = "select ctSubs from feeds where feedUrl = " + davesql.encode (feedUrl) + ";";
+		davesql.runSqltext (sqltext, function (err, result) {
+			if (err) {
+				callback (err);
+				}
+			else {
+				var ctSubs = 0;
+				if (result.length > 0) {
+					ctSubs = result [0].ctSubs;
+					}
+				if (ctSubs > 0) {
+					checkOneFeed (feedUrl, callback);
+					}
+				else {
+					myConsoleLog ("checkFeedAfterCloudPing: not reading " + feedUrl + " because nobody is subscribed to it.");
+					callback (undefined);
+					}
+				}
+			});
+		}
+	}
 function subsCountFixer () { //8/29/22 by DW
 	const sqltext = "select * from feeds where ctSubs = 0 order by whenChecked asc limit 1;"; 
 	davesql.runSqltext (sqltext, function (err, result) {
@@ -2017,7 +2044,7 @@ function getUserOpmlSubscriptions (screenname, catname, callback) {
 		});
 	}
 function getHotlist (callback) { //7/26/22 by DW
-	const sqltext = "select " + getStandardFeedElements () + " from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title is not null group by feedUrl order by ct desc limit 100;";
+	const sqltext = "select " + getStandardFeedElements () + " from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title is not null group by s.feedUrl order by ct desc limit 100;"; //12/19/26 by CC
 	davesql.runSqltext (sqltext, function (err, result) {
 		if (err) {
 			callback (err);
@@ -2127,7 +2154,7 @@ function getHotlistOpml (callback) { //7/26/22 by DW
 	}
 function getFeedSearch (theSearchString, callback) { //12/26/22 by DW
 	const pattern = davesql.encode ("%" + theSearchString + "%");
-	const sqltext = "select " + getStandardFeedElements () + " from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title like " + pattern + " group by feedUrl order by ct desc limit 100;";
+	const sqltext = "select " + getStandardFeedElements () + " from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title like " + pattern + " group by s.feedUrl order by ct desc limit 100;"; //12/19/26 by CC
 	davesql.runSqltext (sqltext, function (err, result) {
 		if (err) {
 			callback (err);
@@ -2723,7 +2750,8 @@ function rssCloudRenew (urlServer, port, path, feedUrl, domain, callback) {
 function renewNextSubscriptionIfReady (options) { //rssCloud support
 	if (options.enabled && options.flRequestNotify) {
 		if (options.port !== undefined) { //http is enabled
-			var sqltext = "select * from feeds where urlCloudServer != '' order by whenLastCloudRenew asc limit 1;"; //10/29/19 by DW
+			const subsClause = (config.flCheckZeroSubsFeeds) ? "" : " and ctSubs > 0"; //12/19/26 by CC -- if we don't check feeds nobody is subscribed to, we don't ask to be pinged about them either
+			var sqltext = "select * from feeds where urlCloudServer != ''" + subsClause + " order by whenLastCloudRenew asc limit 1;"; //10/29/19 by DW
 			davesql.runSqltext (sqltext, function (err, result) {
 				if (err) {
 					console.log ("renewNextSubscriptionIfReady: err.message == " + err.message);
@@ -3991,6 +4019,17 @@ function processSubscriptionList (screenname, theList, flDeleteEnabled=true, cal
 			for (var i = 1; i < urlList.length; i++) {
 				restOfList += "UNION ALL SELECT " + davesql.encode (urlList [i]) + "\n";
 				}
+			var feedsTable = "SELECT " + firstUrlInList + " AS feedUrl\n" + restOfList; //12/19/26 by CC -- the list of feeds as a table to join with, in the form MySQL gets
+			if (flUseSqlite () && (urlList.length > 0)) { //12/19/26 by CC -- SQLite refuses more than 500 SELECTs joined by UNION ALL, so it gets the list as VALUES, which has no such limit
+				var valuesList = "";
+				urlList.forEach (function (url) {
+					if (valuesList.length > 0) {
+						valuesList += ", ";
+						}
+					valuesList += "(" + davesql.encode (url) + ")";
+					});
+				feedsTable = "SELECT column1 AS feedUrl FROM (VALUES " + valuesList + ")"; //column1 is the name SQLite gives the one column of a VALUES list
+				}
 			const indexHint = ((urlList.length >= config.minFeedsForForceIndex) && (!flUseSqlite ())) ? "FORCE INDEX (itemsIndex2)" : ""; //10/23/26 by CC
 			sqltext = `
 				SELECT i.*
@@ -3998,8 +4037,7 @@ function processSubscriptionList (screenname, theList, flDeleteEnabled=true, cal
 				FROM items i ${indexHint}
 				
 				JOIN (
-					SELECT ${firstUrlInList} AS feedUrl
-					${restOfList}
+					${feedsTable}
 					) 
 				AS feeds ON feeds.feedUrl = i.feedUrl
 				WHERE i.flDeleted = 0

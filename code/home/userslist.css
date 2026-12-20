@@ -1,0 +1,19 @@
+.divUsersList {
+	width: 425px;
+	margin-left: auto;
+	margin-right: auto;
+	}
+.divUsersList table {
+	font-size: 18px;
+	}
+.divUsersList .aTwitterIcon {
+	font-size: 14px;
+	margin-top: 2px;
+	cursor: pointer;
+	}
+.divUsersList td { 
+	white-space: nowrap;
+	}
+.divUsersList .tdTwitterIcon {
+	padding-top: 11px;
+	}

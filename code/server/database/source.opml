@@ -29,6 +29,16 @@
 	<body>
 		<outline text="/scripting.com/code/feedland/database/">
 			<outline text="worknotes.md" created="Mon, 27 Jun 2022 15:00:43 GMT">
+				<outline text="#### 12/19/26; 5:50:36 PM by CC -- v1.9.3">
+					<outline text="The hotlist and feed search work on SQLite. /gethotlist, /opmlhotlist and /getfeedsearch answered with an error, &quot;ambiguous column name feedUrl&quot;. The queries in getHotlist and getFeedSearch group by feedUrl, a column both of their tables have. MySQL lets that pass, SQLite doesn't. They group by s.feedUrl now, the one the query returns."/>
+					<outline text=""/>
+					<outline text="flCheckZeroSubsFeeds is respected by the rssCloud code. When it's false, renewNextSubscriptionIfReady doesn't renew the rssCloud request for a feed nobody is subscribed to, and a ping for such a feed doesn't get it read; that's the new function, checkFeedAfterCloudPing. The regular checker, findLeastRecentlyCheckedFeed, already respected the setting."/>
+					</outline>
+				<outline text="#### 12/19/26; 5:07:10 PM by CC -- v1.9.2">
+					<outline text="The river works for a user with more than 500 feeds on SQLite. It answered with an error, &quot;too many terms in compound SELECT&quot;. Dave found it on que.feedland.org when he subscribed scripting to a reading list, which gave it 737 feeds."/>
+					<outline text=""/>
+					<outline text="To make a river, getSqlForListofUrls hands the database the list of feeds as a table to join with the items. It wrote the table as one SELECT per feed joined by UNION ALL, and SQLite refuses more than 500 of those in one query. On SQLite the table is now written as a VALUES list, which has no such limit. MySQL gets the form it had."/>
+					</outline>
 				<outline text="#### 12/7/26; 11:46:12 AM by CC -- v1.9.1">
 					<outline text="No change to the database code. Its version is the package's, and the package is 1.9.1."/>
 					</outline>
@@ -570,7 +580,7 @@
 					</outline>
 				</outline>
 			<outline text="database.js" created="Mon, 27 Jun 2022 13:56:59 GMT">
-				<outline text="var myProductName = &quot;feedlandDatabase&quot;, myVersion = &quot;1.9.1&quot;;  " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
+				<outline text="var myProductName = &quot;feedlandDatabase&quot;, myVersion = &quot;1.9.3&quot;;  " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
 				<outline text="" created="Mon, 27 Jun 2022 14:09:14 GMT"/>
 				<outline text="exports.start = start; "/>
 				<outline text="exports.addSubscription = addSubscription;"/>
@@ -578,6 +588,7 @@
 				<outline text="exports.getUserSubcriptions = getUserSubcriptions;"/>
 				<outline text="exports.checkFeedAndItems = checkFeedAndItems;"/>
 				<outline text="exports.checkOneFeed = checkOneFeed;" created="Sun, 03 Apr 2022 15:12:18 GMT"/>
+				<outline text="exports.checkFeedAfterCloudPing = checkFeedAfterCloudPing; //12/19/26 by CC"/>
 				<outline text="exports.processSubscriptionList = processSubscriptionList;"/>
 				<outline text="exports.updateNextFeedIfReady = updateNextFeedIfReady;"/>
 				<outline text="exports.getUpdatedFeed = getUpdatedFeed;"/>
@@ -3501,6 +3512,47 @@
 						</outline>
 					<outline text="}" created="Sun, 03 Apr 2022 15:08:04 GMT"/>
 					</outline>
+				<outline text="function checkFeedAfterCloudPing (feedUrl, callback) { //12/19/26 by CC -- an rssCloud ping came in for the feed, read it, unless nobody is subscribed and we don't check such feeds">
+					<outline text="Changes" isComment="true">
+						<outline text="12/19/26; 5:50:36 PM by CC">
+							<outline text="New. The server called checkOneFeed for every ping, so a feed nobody is subscribed to was read whenever it updated, even with flCheckZeroSubsFeeds false. When the setting is true this is checkOneFeed, as before."/>
+							<outline text="A feed that isn't in the feeds table counts as having no subscribers."/>
+							</outline>
+						</outline>
+					<outline text="if (config.flCheckZeroSubsFeeds) {">
+						<outline text="checkOneFeed (feedUrl, callback);"/>
+						<outline text="}"/>
+						</outline>
+					<outline text="else {">
+						<outline text="const sqltext = &quot;select ctSubs from feeds where feedUrl = &quot; + davesql.encode (feedUrl) + &quot;;&quot;;"/>
+						<outline text="davesql.runSqltext (sqltext, function (err, result) {">
+							<outline text="if (err) {">
+								<outline text="callback (err);"/>
+								<outline text="}"/>
+								</outline>
+							<outline text="else {">
+								<outline text="var ctSubs = 0;"/>
+								<outline text="if (result.length &gt; 0) {">
+									<outline text="ctSubs = result [0].ctSubs;"/>
+									<outline text="}"/>
+									</outline>
+								<outline text="if (ctSubs &gt; 0) {">
+									<outline text="checkOneFeed (feedUrl, callback);"/>
+									<outline text="}"/>
+									</outline>
+								<outline text="else {">
+									<outline text="myConsoleLog (&quot;checkFeedAfterCloudPing: not reading &quot; + feedUrl + &quot; because nobody is subscribed to it.&quot;);"/>
+									<outline text="callback (undefined);"/>
+									<outline text="}"/>
+									</outline>
+								<outline text="}"/>
+								</outline>
+							<outline text="});"/>
+							</outline>
+						<outline text="}"/>
+						</outline>
+					<outline text="}"/>
+					</outline>
 				<outline text="function subsCountFixer () { //8/29/22 by DW" created="Mon, 29 Aug 2022 15:14:22 GMT">
 					<outline text="Changes" isComment="true" created="Mon, 29 Aug 2022 15:14:34 GMT">
 						<outline text="8/29/22; 11:14:39 AM by DW" created="Mon, 29 Aug 2022 15:14:38 GMT">
@@ -4664,11 +4716,15 @@
 					</outline>
 				<outline text="function getHotlist (callback) { //7/26/22 by DW">
 					<outline text="Changes" isComment="true" created="Sat, 30 Jul 2022 15:30:01 GMT">
+						<outline text="12/19/26; 5:50:36 PM by CC">
+							<outline text="The query groups by s.feedUrl. It said feedUrl, a column both tables have; MySQL lets that pass, SQLite answers &quot;ambiguous column name feedUrl&quot;, so the hotlist didn't work on a SQLite server."/>
+							</outline>
 						<outline text="7/30/22; 11:30:06 AM by DW" created="Sat, 30 Jul 2022 15:30:05 GMT">
 							<outline text="We generate a list that can be viewed in the FeedLand client, so the values we return must match those in getSubscriptions, below. " created="Sat, 30 Jul 2022 15:30:06 GMT"/>
 							</outline>
 						</outline>
-					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title is not null group by feedUrl order by ct desc limit 100;&quot;;" created="Sat, 30 Jul 2022 15:02:34 GMT"/>
+					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title is not null group by s.feedUrl order by ct desc limit 100;&quot;; //12/19/26 by CC" created="Sat, 30 Jul 2022 15:02:34 GMT"/>
+					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title is not null group by feedUrl order by ct desc limit 100;&quot;;" isComment="true" created="Sat, 30 Jul 2022 15:02:34 GMT"/>
 					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedId = f.feedId and f.title is not null group by feedUrl order by ct desc limit 100;&quot;; //5/12/26 by DW" isComment="true" created="Tue, 12 May 2026 14:31:04 GMT"/>
 					<outline text="const sqltext = &quot;select s.feedUrl, f.title, f.htmlUrl, count(s.feedUrl) as ct, f.whenUpdated from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title is not null group by feedUrl order by ct desc limit 100;&quot;;" isComment="true" created="Sat, 30 Jul 2022 15:02:34 GMT"/>
 					<outline text="davesql.runSqltext (sqltext, function (err, result) {">
@@ -4824,6 +4880,9 @@
 					</outline>
 				<outline text="function getFeedSearch (theSearchString, callback) { //12/26/22 by DW">
 					<outline text="Changes" isComment="true" created="Sat, 30 Jul 2022 15:30:01 GMT">
+						<outline text="12/19/26; 5:50:36 PM by CC">
+							<outline text="The query groups by s.feedUrl, same change as in getHotlist. On a SQLite server feed search answered &quot;ambiguous column name feedUrl&quot;."/>
+							</outline>
 						<outline text="12/26/22; 12:05:03 PM by DW" created="Mon, 26 Dec 2022 17:05:03 GMT">
 							<outline text="Started with code from getHotlist." created="Mon, 26 Dec 2022 17:05:03 GMT">
 								<outline text="select title from feeds where title like '%masto%';" created="Mon, 26 Dec 2022 16:59:54 GMT"/>
@@ -4834,7 +4893,8 @@
 							</outline>
 						</outline>
 					<outline text="const pattern = davesql.encode (&quot;%&quot; + theSearchString + &quot;%&quot;);" created="Mon, 26 Dec 2022 17:09:19 GMT"/>
-					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title like &quot; + pattern + &quot; group by feedUrl order by ct desc limit 100;&quot;;"/>
+					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title like &quot; + pattern + &quot; group by s.feedUrl order by ct desc limit 100;&quot;; //12/19/26 by CC"/>
+					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title like &quot; + pattern + &quot; group by feedUrl order by ct desc limit 100;&quot;;" isComment="true"/>
 					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedId = f.feedId and f.title like &quot; + pattern + &quot; group by feedUrl order by ct desc limit 100;&quot;; //5/12/26 by DW" isComment="true"/>
 					<outline text="const sqltext = &quot;select &quot; + getStandardFeedElements () + &quot; from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title like + &quot; + pattern + &quot; group by feedUrl order by ct desc limit 100;&quot;;" isComment="true" created="Sat, 30 Jul 2022 15:02:34 GMT"/>
 					<outline text="davesql.runSqltext (sqltext, function (err, result) {">
@@ -6055,13 +6115,18 @@
 					</outline>
 				<outline text="function renewNextSubscriptionIfReady (options) { //rssCloud support">
 					<outline text="Changes" isComment="true" created="Thu, 18 Nov 2021 13:08:48 GMT">
+						<outline text="12/19/26; 5:50:36 PM by CC">
+							<outline text="When flCheckZeroSubsFeeds is false, only feeds somebody is subscribed to are renewed. It renewed the rssCloud request for every feed with a cloud server, so the pings kept coming for feeds nobody reads."/>
+							</outline>
 						<outline text="11/18/21; 8:08:53 AM by DW" created="Thu, 18 Nov 2021 13:08:50 GMT">
 							<outline text="Make sure there wasn't an error accessing the database." created="Thu, 18 Nov 2021 13:08:56 GMT"/>
 							</outline>
 						</outline>
 					<outline text="if (options.enabled &amp;&amp; options.flRequestNotify) {" created="Sun, 09 Oct 2022 14:51:08 GMT">
 						<outline text="if (options.port !== undefined) { //http is enabled" created="Sun, 09 Oct 2022 14:53:48 GMT">
-							<outline text="var sqltext = &quot;select * from feeds where urlCloudServer != '' order by whenLastCloudRenew asc limit 1;&quot;; //10/29/19 by DW"/>
+							<outline text="const subsClause = (config.flCheckZeroSubsFeeds) ? &quot;&quot; : &quot; and ctSubs &gt; 0&quot;; //12/19/26 by CC -- if we don't check feeds nobody is subscribed to, we don't ask to be pinged about them either"/>
+							<outline text="var sqltext = &quot;select * from feeds where urlCloudServer != ''&quot; + subsClause + &quot; order by whenLastCloudRenew asc limit 1;&quot;; //10/29/19 by DW"/>
+							<outline text="var sqltext = &quot;select * from feeds where urlCloudServer != '' order by whenLastCloudRenew asc limit 1;&quot;; //10/29/19 by DW" isComment="true"/>
 							<outline text="davesql.runSqltext (sqltext, function (err, result) {">
 								<outline text="if (err) {" created="Sat, 08 Oct 2022 18:26:12 GMT">
 									<outline text="console.log (&quot;renewNextSubscriptionIfReady: err.message == &quot; + err.message);" created="Sun, 09 Oct 2022 14:54:43 GMT"/>
@@ -8277,6 +8342,10 @@
 						<outline text="" created="Fri, 24 Oct 2025 14:21:45 GMT"/>
 						<outline text="function getSqlForListofUrls (urlList) { //10/24/25 by DW" created="Fri, 24 Oct 2025 14:21:15 GMT">
 							<outline text="Changes" isComment="true" created="Sun, 26 Oct 2025 15:38:37 GMT">
+								<outline text="12/19/26; 5:07:10 PM by CC">
+									<outline text="On SQLite the list of feeds is a VALUES list. It was one SELECT per feed joined by UNION ALL, and SQLite refuses more than 500 of those, &quot;too many terms in compound SELECT&quot;, so the river failed for a user with more than 500 feeds. MySQL gets the form it had."/>
+									<outline text="The table is built into feedsTable before the query."/>
+									</outline>
 								<outline text="10/23/26; 12:26:03 PM by CC">
 									<outline text="No FORCE INDEX on SQLite, it has no such thing. The hint is built into indexHint before the query."/>
 									</outline>
@@ -8295,6 +8364,20 @@
 								<outline text="restOfList += &quot;UNION ALL SELECT &quot; + davesql.encode (urlList [i]) + &quot;\n&quot;;" created="Fri, 24 Oct 2025 14:19:18 GMT"/>
 								<outline text="}" created="Fri, 24 Oct 2025 14:18:55 GMT"/>
 								</outline>
+							<outline text="var feedsTable = &quot;SELECT &quot; + firstUrlInList + &quot; AS feedUrl\n&quot; + restOfList; //12/19/26 by CC -- the list of feeds as a table to join with, in the form MySQL gets"/>
+							<outline text="if (flUseSqlite () &amp;&amp; (urlList.length &gt; 0)) { //12/19/26 by CC -- SQLite refuses more than 500 SELECTs joined by UNION ALL, so it gets the list as VALUES, which has no such limit">
+								<outline text="var valuesList = &quot;&quot;;"/>
+								<outline text="urlList.forEach (function (url) {">
+									<outline text="if (valuesList.length &gt; 0) {">
+										<outline text="valuesList += &quot;, &quot;;"/>
+										<outline text="}"/>
+										</outline>
+									<outline text="valuesList += &quot;(&quot; + davesql.encode (url) + &quot;)&quot;;"/>
+									<outline text="});"/>
+									</outline>
+								<outline text="feedsTable = &quot;SELECT column1 AS feedUrl FROM (VALUES &quot; + valuesList + &quot;)&quot;; //column1 is the name SQLite gives the one column of a VALUES list"/>
+								<outline text="}"/>
+								</outline>
 							<outline text="const indexHint = ((urlList.length &gt;= config.minFeedsForForceIndex) &amp;&amp; (!flUseSqlite ())) ? &quot;FORCE INDEX (itemsIndex2)&quot; : &quot;&quot;; //10/23/26 by CC"/>
 							<outline text="sqltext = `" created="Fri, 24 Oct 2025 13:59:13 GMT">
 								<outline text="SELECT i.*" created="Fri, 24 Oct 2025 13:59:35 GMT"/>
@@ -8304,8 +8387,9 @@
 								<outline text="FROM items i FORCE INDEX (itemsIndex2) //5/8/26 by DW" isComment="true" created="Fri, 24 Oct 2025 13:59:53 GMT"/>
 								<outline text="" created="Fri, 08 May 2026 20:31:24 GMT"/>
 								<outline text="JOIN (" created="Fri, 24 Oct 2025 14:00:03 GMT">
-									<outline text="SELECT ${firstUrlInList} AS feedUrl" created="Fri, 24 Oct 2025 14:03:22 GMT"/>
-									<outline text="${restOfList}" created="Fri, 24 Oct 2025 14:04:06 GMT"/>
+									<outline text="${feedsTable}"/>
+									<outline text="SELECT ${firstUrlInList} AS feedUrl //12/19/26 by CC" isComment="true" created="Fri, 24 Oct 2025 14:03:22 GMT"/>
+									<outline text="${restOfList}" isComment="true" created="Fri, 24 Oct 2025 14:04:06 GMT"/>
 									<outline text=") " created="Fri, 24 Oct 2025 14:00:08 GMT"/>
 									</outline>
 								<outline text="AS feeds ON feeds.feedUrl = i.feedUrl" created="Fri, 24 Oct 2025 14:05:03 GMT"/>

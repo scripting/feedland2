@@ -1,0 +1,11 @@
+.divReadingLists {
+	width: 600px;
+	margin-left: auto;
+	margin-right: auto;
+	}
+.divReadingLists table {
+	font-size: 18px;
+	}
+.divReadingLists td { 
+	white-space: nowrap;
+	}

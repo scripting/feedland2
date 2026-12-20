@@ -1,0 +1,113 @@
+
+.divCategoriesDialog .modal {
+	width: 350px;
+	margin-left: -240px;
+	}
+.divCategoriesDialog .modal-body {
+	padding-top: 10px;
+	padding-left: 15px;
+	}
+.divCategoriesDialog .tableForCategories {
+	margin-left: 35px;
+	}
+.divCategoriesDialog .tableForCategories td {
+	padding-bottom: 9px;
+	padding-right: 5px;
+	}
+.divCategoriesDialog .tableForCategories td {
+	vertical-align: top;
+	}
+.divCategoriesDialog .tableForCategories td input {
+	}
+.tdCatstring {
+	font-size: 16px;
+	}
+.divCategoryArrows {
+	float: left;
+	}
+.divCategoryArrows i {
+	font-weight: bold;
+	font-size: 20px;
+	}
+.divCategoryArrows .fa-arrow-left {
+	margin-right: 7px;
+	}
+.divCategoriesExplanation {
+	font-size: 14px;
+	margin-bottom: 10px;
+	}
+.divCategoriesDialog .divPrompt .spFeedTitle {
+	font-size: 18px;
+	font-weight: bold;
+	line-height: 30px;
+	vertical-align: middle;
+	cursor: pointer;
+	}
+.divCategoriesDialog .divPrompt .spXmlViewer {
+	font-size: 18px;
+	margin-right: 5px;
+	cursor: pointer;
+	}
+.divCategoriesDialog .divPrompt .spXmlViewer a {
+	color: black;
+	}
+
+.divDataDialog .divOutlineDialog {
+	width: 700px;
+	}
+
+.divExplainText {
+	width: 550px;
+	margin-bottom: 20px;
+	}
+.divExplainText h1 {
+	font-family: "Oswald";
+	letter-spacing: -1;
+	margin-top: 0;
+	margin-bottom: 5px;
+	}
+.divExplainText h1 a {
+	color: black;
+	text-decoration: none;
+	cursor: pointer;
+	}
+.divExplainText p {
+	font-size: 16px;
+	}
+
+.divOpmlLink {
+	float: right;
+	margin-top: 15px;
+	width: 36px;
+	height: 14px;
+	background-color: orange;
+	border: 1px solid darkorange;
+	margin-bottom: 25px;
+	}
+.divOpmlLink a {
+	text-decoration: none;
+	color: white;
+	}
+.divOpmlLink:hover {
+	background-color: darkorange;
+	}
+.divXmlIcon {
+	font-family: "Ubuntu";
+	color: white;
+	font-size: 11px;
+	text-align: center;
+	font-weight: bold;
+	margin-top: -3px;
+	cursor: pointer;
+	}
+
+.divOutlineDialog {
+	width: 45%; 
+	left: 50%;
+	}; 
+.divOutlineDialogOutline {
+	font-size: 18px; 
+	line-height: 140%;
+	}
+
+
