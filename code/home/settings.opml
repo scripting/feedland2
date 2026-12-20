@@ -1,0 +1,20 @@
+Categories
+	<%prefs.stringPref ("Categories", "usersCategoryList", "Enter something like All, Business, Podcasts, Sports")%>
+	<%prefs.stringPref ("Home&nbsp;page", "homePageCategoryList", "Optional list of comma-separated categories for home page news")%>
+	<%prefs.stringPref ("News&nbsp;product", "newsproductCategoryList", "The categories that appear on your News Product page.")%>
+News Product
+	<%prefs.stringPref ("Title", "newsproductTitle", "The title of the News Product that appears at the top of the page.")%>
+	<%prefs.stringPref ("Description", "newsproductDescription", "A short description that goes below the title.")%>
+	<%prefs.stringPref ("Image URL", "newsproductImage", "The URL of an image to appear at the top of the page.")%>
+	<%prefs.stringPref ("CSS", "newsproductStyle", "This CSS appears after all other styles.")%>
+	<%prefs.stringPref ("Script", "newsproductScript", "JavaScript code that runs when the News Product starts up.")%>
+Linker
+	<p>By default we use FeedLand itself, but you can enter the address of another linkblogging tool here, and when you forward a news item the link will open there.</p>
+	<%prefs.stringPref ("URL", "urlLinkblog", "Enter the URL of your linkblogging tool.")%>
+Feed
+	<p>You can set the title and description for the feed that we maintain for you.</p>
+	<%prefs.stringPref ("Title", "myFeedTitle", "The &lt;title> element for the feed.")%>
+	<%prefs.textAreaPref ("Description", "myFeedDescription", "The &lt;description> element for the feed.", rows:3)%>
+Misc
+	<%prefs.checkboxPref ("Show news items in a small box at the top of the screen.", "flNewsbox")%>
+	<%prefs.checkboxPref ("Enable 'Load New Posts' button.", "flLoadNewPostsButton")%>

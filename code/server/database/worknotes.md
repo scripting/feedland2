@@ -1,3 +1,15 @@
+#### 12/19/26 by CC -- v1.9.3
+
+The hotlist and feed search work on SQLite. /gethotlist, /opmlhotlist and /getfeedsearch answered with an error, "ambiguous column name feedUrl". The queries in getHotlist and getFeedSearch group by feedUrl, a column both of their tables have. MySQL lets that pass, SQLite doesn't. They group by s.feedUrl now, the one the query returns.
+
+flCheckZeroSubsFeeds is respected by the rssCloud code. When it's false, renewNextSubscriptionIfReady doesn't renew the rssCloud request for a feed nobody is subscribed to, and a ping for such a feed doesn't get it read; that's the new function, checkFeedAfterCloudPing. The regular checker, findLeastRecentlyCheckedFeed, already respected the setting.
+
+#### 12/19/26 by CC -- v1.9.2
+
+The river works for a user with more than 500 feeds on SQLite. It answered with an error, "too many terms in compound SELECT". Dave found it on que.feedland.org when he subscribed scripting to a reading list, which gave it 737 feeds.
+
+To make a river, getSqlForListofUrls hands the database the list of feeds as a table to join with the items. It wrote the table as one SELECT per feed joined by UNION ALL, and SQLite refuses more than 500 of those in one query. On SQLite the table is now written as a VALUES list, which has no such limit. MySQL gets the form it had.
+
 #### 12/7/26 by CC -- v1.9.1
 
 No change to the database code. Its version is the package's, and the package is 1.9.1.

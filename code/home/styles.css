@@ -1,0 +1,165 @@
+body {
+	font-family: "Ubuntu";
+	background-color: whitesmoke;
+	}
+.divPageBody {
+	
+	margin-top: 90px;
+	}
+
+.divVersionNumber {
+	font-size: 12px;
+	float: right;
+	padding: 19px;
+	cursor: pointer;
+	}
+.iMenuCheck {
+	margin-left: -18px;
+	height: 16px;
+	width: 16px;
+	}
+.divMenubar .nav li {
+	font-size: 14px;
+	}
+ #idMenuProductName {
+	font-family: "Oswald";
+	font-style: italic;
+	font-size: 28px;
+	}
+.divTabsFromOutline {
+	font-size: 16px;
+	}
+.spShortUserName {
+	font-size: 16px;
+	}
+.spLongUserName {
+	font-size: 14px;
+	}
+.spSupervisorName {
+	color: green;
+	}
+
+.divAboutDialogText ul {
+	list-style-type: none;
+	margin: 0;
+	padding-top: 10px;
+	}
+.divAboutDialogText li {
+	margin-top: 5px;
+	line-height: 140%;
+	}
+
+/* load new posts button -- 6/22/23 by DW */
+	.btnNotify {
+		padding: 10px;
+		font-size: 15px;
+		font-weight: bold;
+		border-radius: 10px;
+		}
+	.btnNotify i {
+		font-size: 14px;
+		opacity: 0.8;
+		}
+	.btnFixed {
+		position: fixed;
+		top: 20%; 
+		left: 50%; 
+		transform: translate(-50%, -50%);
+		z-index: 9999; 
+		}
+/* signon dialog -- 5/16/22 by DW */
+	.divSignonDialog {
+		display: flex;
+		position: relative;
+		margin-top: 150px;
+		width: 548px;
+		margin-left: auto;
+		margin-right: auto;
+		-webkit-font-smoothing: antialiased;
+		flex-direction: column;
+		font-size: 12px;
+		line-height: 16px;
+		max-width: 548px;
+		outline-color: rgb(28, 30, 33);
+		outline-stype: none;
+		box-shadow: rgba(0, 0, 0, 0.2) 0px 12px 28px 0px, rgba(0, 0, 0, 0.1) 0px 2px 4px 0px, rgba(255, 255, 255, 0.5) 0px 0px 0px 1px inset;
+		box-sizing: content-box;
+		color: black;
+		border-top-left-radius: 8px;
+		border-top-right-radius: 8px;
+		border-bottom-left-radius: 8px;
+		border-bottom-right-radius: 8px;
+		
+		background-color: white;
+		}
+	.divSignonDialog {
+		font-family: system-ui, -apple-system;
+		}
+	.divSignonDialogPrompt {
+		text-align: center;
+		padding-top: 24px;
+		padding-left: 52px;
+		padding-bottom: 24px;
+		padding-right: 52px;
+		border-bottom: 1px solid silver;
+		}
+	.spSignonDialogPromptText {
+		font-size: 20px;
+		font-weight: 700;
+		word-wrap: break-word;
+		line-height: 1.2;
+		}
+	.divSignonExplanation {
+		margin-top: 16px;
+		margin-left: 16px;
+		margin-bottom: 20px;
+		margin-right: 16px;
+		}
+	.spSignonExplanationText {
+		word-break: break-word;
+		font-size: .9375rem;
+		line-height: 20px;
+		-webkit-font-smoothing: antialiased;
+		}
+	.divSignonButtons {
+		padding-top: 24px;
+		padding-bottom: 24px;
+		border-top: 1px solid silver;
+		}
+	.divSignonButton {
+		text-align: center;
+		height: 30px;
+		margin-left: auto;
+		margin-right: auto;
+		padding-left: 4px;
+		}
+	.divSignonButton .btn {
+		white-space: nowrap;
+		}
+	.divSignonButtons .btn { /* 2/24/24 by DW */
+		margin-left: 5px;
+		margin-right: 5px;
+		}
+/* for bookmarks editor -- 12/8/23 by DW */
+	.divOutlineDialog {
+		width: 400px; 
+		left: 50%;
+		}
+/* additions for mobile version -- 12/9/23 by DW */
+	 #idMobileMainMenu {
+		display: none;
+		}
+	
+	
+
+/* starting to work on FeedLand Home again -- 5/14/26; 9:14:51 AM by DW */
+	.divFeedlandVersionNumber {
+		font-size: 12px;
+		float: right;
+		padding-top: 15px;
+		padding-right: 12px;
+		}
+
+
+
+

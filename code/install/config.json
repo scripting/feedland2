@@ -43,6 +43,7 @@
 	"maxNewFeedSubscriptions": 250,
 	
 	"flUpdateFeedsInBackground": true,
+	"flCheckZeroSubsFeeds": false,
 	"minSecsBetwFeedChecks": 15,
 	
 	"productName": "FeedLand 2",

@@ -1,4 +1,4 @@
-const myVersion = "1.9.1", myProductName = "feedland"; 
+const myVersion = "1.9.3", myProductName = "feedland"; 
 
 exports.start = start; //1/18/23 by DW
 
@@ -351,6 +351,7 @@ function addMacroToPagetable (pagetable) {
 	pagetable.feedlandVersion = myVersion; //9/21/23 by DW
 	pagetable.flWordPressIdentityDefault = config.flWordPressIdentityDefault; //11/13/23 by DW
 	pagetable.mysqlVersion = config.mysqlVersion; //11/18/23 by DW
+	pagetable.databaseName = (utils.getBoolean (config.database.flUseSqlite)) ? "SQLite" : "MySQL"; //12/19/26 by CC -- so the Server versions dialog can name the database; mysqlVersion is SQLite's version on a SQLite server
 	pagetable.membershipClosedHeadline = config.membershipClosedHeadline; //5/27/24 by DW
 	pagetable.membershipClosedExplanation = config.membershipClosedExplanation;
 	database.addMacroToPagetable (pagetable); //12/1/23 by DW
@@ -1025,7 +1026,7 @@ function handleRssCloudPing (theUrl, callback) { //8/18/23 by DW
 	console.log ("\nhandleRssCloudPing: theUrl == " + theUrl + "\n");
 	database.getReadingList (theUrl, function (err, listRec) {
 		if ((err !== undefined) || (listRec === undefined)) { //not a reading list -- a feed, the usual case
-			database.checkOneFeed (theUrl, function (err, data) {
+			database.checkFeedAfterCloudPing (theUrl, function (err, data) { //12/19/26 by CC -- was database.checkOneFeed
 				if (err) { //11/20/23 by DW
 					console.log ("\nhandleRssCloudPing: err.message == " + err.message + "\n");
 					}

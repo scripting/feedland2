@@ -1,0 +1,38 @@
+.divNewsBox {
+	width: 600px;
+	min-height: 60px;
+	margin-left: auto;
+	margin-right: auto;
+	border: 1px solid silver;
+	margin-bottom: 25px;
+	background-color: white;
+	}
+.divNewsBoxItem {
+	display: table-cell;
+	width: 580px;
+	padding: 5px;
+	font-size: 16px;
+	}
+
+.divNewsBox .divClosebox {
+	display: table-cell;
+	width: 20px;
+	vertical-align: top;
+	text-align: center;
+	font-size: 14px;
+	cursor: pointer;
+	}
+.divCarets {
+	display: table-cell;
+	vertical-align: top;
+	width: 20px;
+	text-align: left;
+	}
+.divUpCaret {
+	margin-bottom: -7px;
+	cursor: pointer;
+	}
+.divDownCaret {
+	margin-top: 0;
+	cursor: pointer;
+	}

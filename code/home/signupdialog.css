@@ -1,0 +1,33 @@
+.divSignupDialog {
+	left: 50%;
+	width: 570px;
+	}
+.divSignupDialog .inputForName {
+	font-size: 17px;
+	padding: 3px;
+	width: 10em;
+	height: auto;
+	}
+.divSignupDialog .xlarge {
+	font-size: 16px;
+	height: auto;
+	margin-bottom: 0;
+	}
+.divSignupDialog .divPreamble {
+	font-size: 15px;
+	margin-bottom: 20px;
+	text-align: center;
+	}
+.divSignupDialog .modal-footer {
+	margin-top: 10px;
+	}
+.divSignupDialog .spComment {
+	font-size: 13px;
+	margin-left: 3px;
+	opacity: .5;
+	}
+.divSignupDialog .commentIsError {
+	}
+.divSignupDialog h3 {
+	font-size: 18px;
+	}
