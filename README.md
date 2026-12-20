@@ -4,7 +4,7 @@ The second major release of FeedLand. In progress as of December 2026.
 
 ### Who
 
-I am Dave Winer, the developer of FeedLand, recently with the help of Claude Code.  
+I am Dave Winer, the developer of FeedLand, more and more with the help of Claude Code.  
 
 This doc, and all other docs on this site were written by humans, unless otherwise stated.
 
@@ -16,17 +16,17 @@ This doc, and all other docs on this site were written by humans, unless otherwi
 
 * Electron version. 
 
+* Many more to be mentioned later.
+
 ### Where we're at
 
-This is a private repo. 
+This is a public repo. 
 
-The first thing we're going to work on is testing the new News Products functionality.
+The new software is running on feedland.org, which is now back after a one week downtime for security. 
 
-The [docs](https://github.com/scripting/feedland2/blob/main/docs/newsproducts2.md) are already here, and we have a test server set up. 
+We'll be able to make changes directly to the running version after we test it, in ways we couldn't do before because FeedLand is now managed with Claude Code. 
 
-We want to get the server source uploaded to this repo before going any further. 
-
-12/6/26; 10:51:32 AM by DW
+12/20/26; 11:19:58 AM by DW
 
 ### Questions, comments
 
