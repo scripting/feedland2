@@ -1,0 +1,61 @@
+{
+	"channel": {
+		"title": "FeedLand updates",
+		"link": "https://github.com/scripting/feedland2",
+		"description": "News about FeedLand, the software. One item for each release, with the major points and a link to the full notes.",
+		"language": "en-us",
+		"docs": "https://cyber.harvard.edu/rss/rss.html",
+		"urlSelf": "https://feedland.net/rss.xml",
+		"maxFeedItems": 25,
+		"flRssCloudEnabled": true,
+		"rssCloudDomain": "rpc.rsscloud.io",
+		"rssCloudPort": 5337,
+		"rssCloudPath": "/pleaseNotify",
+		"rssCloudRegisterProcedure": "",
+		"rssCloudProtocol": "http-post"
+		},
+	"urlWorknotes": "https://github.com/scripting/feedland2/blob/main/code/server/worknotes.md",
+	"items": [
+		{
+			"version": "1.9.6",
+			"when": "2026-12-22T18:26:25.000Z",
+			"worknotesAnchor": "122226-by-cc----196",
+			"markdown": [
+				"FeedLand has [a feed](https://feedland.net/rss.xml) for its updates. A user's [OPML subscription list](https://feedland.org/opml?screenname=dave) now includes the reading lists."
+				]
+			},
+		{
+			"version": "1.9.3",
+			"when": "2026-12-20T16:33:37.883Z",
+			"worknotesAnchor": "121926-by-cc----193",
+			"markdown": [
+				"Fixes found while moving [feedland.org](https://feedland.org/) to this software, running on SQLite.",
+				"",
+				"- The river works for a user with **more than 500 feeds**.",
+				"- The hotlist and feed search work.",
+				"- When `flCheckZeroSubsFeeds` is false, a feed nobody is subscribed to isn't read or renewed through rssCloud either.",
+				"- The server tells the page which database it runs, SQLite or MySQL."
+				]
+			},
+		{
+			"version": "1.9.1",
+			"when": "2026-12-07T18:05:48.482Z",
+			"worknotesAnchor": "12726-by-cc----191",
+			"markdown": [
+				"A fix. A [news product](https://docs.feedland.com/newsproducts.md)'s page is counted again when someone reads it. The call that does the counting was left out when the pages were rewritten."
+				]
+			},
+		{
+			"version": "1.9.0",
+			"when": "2026-12-06T16:14:04.461Z",
+			"worknotesAnchor": "12626-by-cc----190",
+			"markdown": [
+				"FeedLand is **one package** now, [feedland2](https://www.npmjs.com/package/feedland2). The database code was a package of its own, now it's a folder in this one. One thing to install, one version number.",
+				"",
+				"It's the first release with two big additions. FeedLand can run on **SQLite**, with no database server to set up. And news products are rewritten, the server makes the page.",
+				"",
+				"A server moves to it by naming `feedland2` where it named `feedland`."
+				]
+			}
+		]
+	}
