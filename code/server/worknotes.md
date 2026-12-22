@@ -1,3 +1,15 @@
+#### 12/22/26 by CC -- 1.9.6
+
+The OPML lists the server publishes, /opml and /opmlhotlist, have a new title and description, a comment at the top saying when the file was generated, and no dateModified. The change is in the database code, see its worknotes.
+
+#### 12/22/26 by CC -- 1.9.5
+
+The description of a user's OPML list says it was created by FeedLand, not feedlandDatabase. The change is in the database code, see its worknotes.
+
+#### 12/22/26 by CC -- 1.9.4
+
+A user's OPML list, what /opml returns for a screenname, has a line for each reading list the user is subscribed to. The change is in the database code, see its worknotes.
+
 #### 12/19/26 by CC -- 1.9.3
 
 The server tells the page which database it runs, SQLite or MySQL, in a new macro, databaseName. The Server versions dialog said MySQL on a SQLite server.
