@@ -12,7 +12,7 @@ This doc, and all other docs on this site were written by humans, unless otherwi
 
 * News products rewrite.
 
-* Words with SQLite.
+* Works with SQLite.
 
 * Electron version. 
 
