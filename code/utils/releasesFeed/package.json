@@ -1,0 +1,12 @@
+{
+	"name": "feedlandfeed",
+	"description": "Builds the feed for FeedLand, the product: one item for each release.",
+	"author": "Dave Winer <dave@scripting.com>",
+	"version": "0.4.3",
+	"license": "MIT",
+	"main": "buildfeed.js",
+	"dependencies" : {
+		"daverss": "*",
+		"marked": "3.0.8"
+		}
+	}
