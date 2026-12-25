@@ -54,7 +54,7 @@ var appPrefs = {
 	};
 var myNodeStorageApp = undefined;
 
-const feedlandHomeVersion = "1.9.5"; //12/20/26 by CC
+const feedlandHomeVersion = "1.9.7"; //12/24/26 by CC
 
 const urlStarterFeeds = "//s3.amazonaws.com/scripting.com/publicfolder/feedland/subscriptionLists/starterfeeds.opml"; //2/13/23 by DW
 

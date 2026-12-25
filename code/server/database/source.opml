@@ -29,6 +29,17 @@
 	<body>
 		<outline text="/scripting.com/code/feedland/database/">
 			<outline text="worknotes.md" created="Mon, 27 Jun 2022 15:00:43 GMT">
+				<outline text="#### 12/24/26; 5:44:32 PM by CC -- v1.9.8">
+					<outline text="createFeedRecordForReadingList: a feed that arrives through a reading list is read, and its items stored, when it's subscribed to. It used to make the feed's record and count the items, but store none of them. The feed had nothing in the river until its turn came up in the rotation, which on a server that reads one feed every 15 seconds was eleven and a half hours."/>
+					<outline text="After the record is saved it calls checkFeedAndItems, the call the OPML import makes for a feed that's new to the database. The feed is read a second time there, that's the price of using the routine that already works."/>
+					<outline text="A feed that was already in the database is left alone, as before. It has its items."/>
+					</outline>
+				<outline text="#### 12/23/26; 9:44:44 AM by CC -- v1.9.7">
+					<outline text="A security fix. Three values that come from the url went into a query as they were, so a caller with no sign-in could add SQL of their own and read other tables, the users table included."/>
+					<outline text="getFeedsInCategory: the category name, from /opml?catname= and /getfeedsincategory, is encoded with davesql.encode, the way getRiverFromCategory does it. It was pasted between quote marks."/>
+					<outline text="getFeedItems and getRecentPosts: the count, from /getfeeditems and /getrecentposts, is turned into a number before it goes after &quot;limit&quot;. If it isn't a number the default is used."/>
+					<outline text="The rest of the queries in this file were read for the same thing, none found."/>
+					</outline>
 				<outline text="#### 12/22/26; 11:54:52 AM by CC -- v1.9.6">
 					<outline text="The head of a user's OPML list, gone over with Dave."/>
 					<outline text=""/>
@@ -603,7 +614,7 @@
 					</outline>
 				</outline>
 			<outline text="database.js" created="Mon, 27 Jun 2022 13:56:59 GMT">
-				<outline text="var myProductName = &quot;feedlandDatabase&quot;, myVersion = &quot;1.9.6&quot;;  " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
+				<outline text="var myProductName = &quot;feedlandDatabase&quot;, myVersion = &quot;1.9.8&quot;;  " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
 				<outline text="" created="Mon, 27 Jun 2022 14:09:14 GMT"/>
 				<outline text="exports.start = start; "/>
 				<outline text="exports.addSubscription = addSubscription;"/>
@@ -3833,11 +3844,19 @@
 					</outline>
 				<outline text="function getFeedItems (feedUrl, ctItems, callback) { //8/31/22 by DW" created="Wed, 31 Aug 2022 14:40:18 GMT">
 					<outline text="Changes" isComment="true" created="Wed, 31 Aug 2022 14:43:58 GMT">
+						<outline text="12/23/26; 9:44:44 AM by CC">
+							<outline text="A security fix. ctItems comes from the url, maxItems on /getfeeditems, and it went into the query after &quot;limit&quot; as it was. Now it's turned into a number first, and the default is used if it isn't one."/>
+							</outline>
 						<outline text="8/31/22; 10:44:00 AM by DW" created="Wed, 31 Aug 2022 14:43:59 GMT">
 							<outline text="Remarkable this simple function wasn't in the API." created="Wed, 31 Aug 2022 14:44:00 GMT"/>
 							</outline>
 						</outline>
 					<outline text="ctItems = (ctItems === undefined) ? config.maxRiverItems : ctItems;" created="Wed, 31 Aug 2022 14:42:39 GMT"/>
+					<outline text="ctItems = Number (ctItems); //12/23/26 by CC -- it comes from the url, only a number can go into the query"/>
+					<outline text="if (isNaN (ctItems)) {">
+						<outline text="ctItems = config.maxRiverItems;"/>
+						<outline text="}"/>
+						</outline>
 					<outline text="const deleteCheck = (config.flCheckForDeleted) ? &quot; flDeleted=false and &quot; : &quot;&quot;; //11/20/23 by DW" created="Mon, 20 Nov 2023 13:51:29 GMT"/>
 					<outline text="const sqltext = &quot;select * from items where &quot; + deleteCheck + &quot; feedurl=&quot; + davesql.encode (feedUrl) + &quot; order by pubDate desc limit &quot; + ctItems + &quot;;&quot;; "/>
 					<outline text="davesql.runSqltext (sqltext, function (err, result) {">
@@ -4371,6 +4390,9 @@
 					</outline>
 				<outline text="function getFeedsInCategory (screenname, catname, callback) {">
 					<outline text="Changes" isComment="true">
+						<outline text="12/23/26; 9:44:44 AM by CC">
+							<outline text="A security fix. The category name comes from the url, and it went into the query as it was, between quote marks. A name with a quote mark in it ended the text, and what followed ran as SQL. Now it's encoded, as getRiverFromCategory does."/>
+							</outline>
 						<outline text="1/31/24; 10:38:24 AM by DW" created="Wed, 31 Jan 2024 15:38:23 GMT">
 							<outline text="If config.flFeedsHaveIds is true, we get the feedId and return it to the caller. " created="Wed, 31 Jan 2024 15:38:25 GMT"/>
 							</outline>
@@ -4414,7 +4436,8 @@
 							<outline text="Add listname to the data returned for each subscription."/>
 							</outline>
 						</outline>
-					<outline text="var likeclause = (catname === undefined) ? &quot;&quot; : &quot; and categories like '%,&quot; + catname + &quot;,%'&quot;; //11/5/22 by DW" created="Fri, 09 Sep 2022 15:52:40 GMT"/>
+					<outline text="var likeclause = (catname === undefined) ? &quot;&quot; : &quot; and categories like &quot; + davesql.encode (&quot;%,&quot; + catname + &quot;,%&quot;); //12/23/26 by CC -- the name is encoded"/>
+					<outline text="var likeclause = (catname === undefined) ? &quot;&quot; : &quot; and categories like '%,&quot; + catname + &quot;,%'&quot;; //11/5/22 by DW" isComment="true" created="Fri, 09 Sep 2022 15:52:40 GMT"/>
 					<outline text="var likeclause = (catname === undefined) ? &quot;&quot; : &quot; and categories like '%&quot; + catname + &quot;%'&quot;; //9/9/22 by DW" isComment="true" created="Fri, 09 Sep 2022 15:52:40 GMT"/>
 					<outline text="" created="Wed, 31 Jan 2024 15:39:41 GMT"/>
 					<outline text="const askForFeedId = (config.flFeedsHaveIds) ? &quot;, f.feedId &quot; : &quot;&quot;; //1/31/24 by DW" created="Wed, 31 Jan 2024 15:39:41 GMT"/>
@@ -6486,6 +6509,12 @@
 						</outline>
 					<outline text="" isComment="true" created="Wed, 25 Oct 2023 21:12:22 GMT"/>
 					<outline text="function createFeedRecordForReadingList (screenname, feedUrl, callback) { //11/28/23 by DW" created="Tue, 28 Nov 2023 15:56:20 GMT">
+						<outline text="Changes" isComment="true">
+							<outline text="12/24/26; 5:44:32 PM by CC">
+								<outline text="The feed's items are stored now, when the feed arrives. Before, this made the record and counted the items, and the items themselves waited for the feed's turn in the rotation. Dave subscribed to a reading list of 66 feeds on feedland.org and saw nothing from them all day. Dave: &quot;the feed should be read when it's subscribed to, that's a no-brainer.&quot;"/>
+								<outline text="It calls checkFeedAndItems after the record is saved, as the OPML import does for a new feed."/>
+								</outline>
+							</outline>
 						<outline text="isFeedInDatabase (feedUrl, function (flInDatabase, feedRec) {" created="Tue, 28 Nov 2023 16:00:26 GMT">
 							<outline text="if (flInDatabase) { //nothing to do" created="Tue, 28 Nov 2023 16:00:42 GMT">
 								<outline text="callback (); " created="Tue, 28 Nov 2023 16:00:48 GMT"/>
@@ -6507,9 +6536,17 @@
 										<outline text="saveFeed (feedRec, function (err) {" created="Fri, 01 Apr 2022 14:17:29 GMT">
 											<outline text="if (err) {" created="Tue, 28 Nov 2023 16:31:23 GMT">
 												<outline text="myConsoleLog (&quot;createFeedRecordForReadingList: err.message == &quot; + err.message);" created="Tue, 28 Nov 2023 16:30:21 GMT"/>
+												<outline text="callback ();"/>
 												<outline text="}" created="Tue, 28 Nov 2023 16:31:26 GMT"/>
 												</outline>
-											<outline text="callback (); //12/13/23 by DW" created="Wed, 13 Dec 2023 17:11:04 GMT"/>
+											<outline text="else {">
+												<outline text="checkFeedAndItems (feedUrl, function () { //12/24/26 by CC -- read the feed and store its items now, don't wait for its turn in the rotation">
+													<outline text="callback ();"/>
+													<outline text="});"/>
+													</outline>
+												<outline text="}"/>
+												</outline>
+											<outline text="callback (); //12/13/23 by DW" isComment="true" created="Wed, 13 Dec 2023 17:11:04 GMT"/>
 											<outline text="});" created="Tue, 28 Nov 2023 16:31:17 GMT"/>
 											</outline>
 										<outline text="}" created="Tue, 28 Nov 2023 15:57:27 GMT"/>
@@ -8933,7 +8970,17 @@
 					</outline>
 				<outline text="" created="Thu, 11 Dec 2025 17:30:05 GMT"/>
 				<outline text="function getRecentPosts (feedUrl, ctPosts, callback) { //12/11/25 by DW" created="Thu, 11 Dec 2025 17:20:04 GMT">
+					<outline text="Changes" isComment="true">
+						<outline text="12/23/26; 9:44:44 AM by CC">
+							<outline text="A security fix. ctPosts comes from the url, maxcount on /getrecentposts, and it went into the query after &quot;limit&quot; as it was. Now it's turned into a number first, and the default is used if it isn't one."/>
+							</outline>
+						</outline>
 					<outline text="ctPosts = (ctPosts === undefined) ? 50 : ctPosts;" created="Thu, 11 Dec 2025 17:27:31 GMT"/>
+					<outline text="ctPosts = Number (ctPosts); //12/23/26 by CC -- it comes from the url, only a number can go into the query"/>
+					<outline text="if (isNaN (ctPosts)) {">
+						<outline text="ctPosts = 50;"/>
+						<outline text="}"/>
+						</outline>
 					<outline text="const sqltext = &quot;select * from items where feedurl = &quot; + davesql.encode (feedUrl) + &quot; order by whenCreated desc limit &quot; + ctPosts + &quot;;&quot;;" created="Thu, 11 Dec 2025 17:21:06 GMT"/>
 					<outline text="console.log (&quot;getRecentPosts: sqltext = &quot; + sqltext);" created="Thu, 11 Dec 2025 17:30:58 GMT"/>
 					<outline text="davesql.runSqltext (sqltext, function (err, result) {">

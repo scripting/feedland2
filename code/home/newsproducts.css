@@ -47,6 +47,16 @@
 	width: 24px;
 	text-align: center;
 	}
+.divNewsProductsPage .divNewsProductsList { /*12/24/26 by CC -- as wide as the table, so the buttons under it end where the table ends*/
+	display: inline-block;
+	}
+.divNewsProductsPage .tableNewsProducts { /*12/24/26 by CC -- as wide as what's in it; it was the page's 600px whatever the names, with a blank space in the middle. Dave: "let the size of the first column be not fixed". The name is cut at 40 characters in viewTable*/
+	width: auto;
+	min-width: 360px;
+	}
+.divNewsProductsPage .tableNewsProducts .tdFeedTitle { /*12/24/26 by CC -- air between the longest name and the Tabs column*/
+	padding-right: 40px;
+	}
 .tableNewsProducts .thNewsProductTabs { /*the columns keep their widths whether the table has rows or not*/
 	width: 60px;
 	}

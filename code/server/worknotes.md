@@ -1,3 +1,11 @@
+#### 12/24/26 by CC -- 1.9.8
+
+A feed that arrives through a reading list is read, and its items stored, when it's subscribed to. Before, the feed had no items until its turn came up in the rotation. The change is in the database code, see its worknotes.
+
+#### 12/23/26 by CC -- 1.9.7
+
+A security fix. Three values from the url went into a database query as they were: the category name on /opml and /getfeedsincategory, and the item count on /getfeeditems and /getrecentposts. A caller with no sign-in could read other tables through them. The change is in the database code, see its worknotes. Every FeedLand server should update.
+
 #### 12/22/26 by CC -- 1.9.6
 
 The OPML lists the server publishes, /opml and /opmlhotlist, have a new title and description, a comment at the top saying when the file was generated, and no dateModified. The change is in the database code, see its worknotes.

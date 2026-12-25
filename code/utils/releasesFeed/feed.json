@@ -17,6 +17,22 @@
 	"urlWorknotes": "https://github.com/scripting/feedland2/blob/main/code/server/worknotes.md",
 	"items": [
 		{
+			"version": "1.9.8",
+			"when": "2026-12-25T16:13:36.751Z",
+			"worknotesAnchor": "122426-by-cc----198",
+			"markdown": [
+				"When you subscribe to a **reading list** its feeds are read right away, so the news shows up in minutes instead of hours."
+				]
+			},
+		{
+			"version": "1.9.7",
+			"when": "2026-12-24T22:14:32.839Z",
+			"worknotesAnchor": "122326-by-cc----197",
+			"markdown": [
+				"A **security fix**, every server should update. [News products](https://github.com/scripting/feedland2/blob/main/docs/newsproducts2.md): the dialog is in the first menu, importing a product replaces the one with the same name, and a tab can have more than one category."
+				]
+			},
+		{
 			"version": "1.9.6",
 			"when": "2026-12-22T18:26:25.000Z",
 			"worknotesAnchor": "122226-by-cc----196",
@@ -33,7 +49,7 @@
 				"",
 				"- The river works for a user with **more than 500 feeds**.",
 				"- The hotlist and feed search work.",
-				"- When `flCheckZeroSubsFeeds` is false, a feed nobody is subscribed to isn't read or renewed through rssCloud either.",
+				"- When *flCheckZeroSubsFeeds* is false, a feed nobody is subscribed to isn't read or renewed through rssCloud either.",
 				"- The server tells the page which database it runs, SQLite or MySQL."
 				]
 			},
@@ -54,7 +70,7 @@
 				"",
 				"It's the first release with two big additions. FeedLand can run on **SQLite**, with no database server to set up. And news products are rewritten, the server makes the page.",
 				"",
-				"A server moves to it by naming `feedland2` where it named `feedland`."
+				"A server moves to it by naming *feedland2* where it named *feedland*."
 				]
 			}
 		]

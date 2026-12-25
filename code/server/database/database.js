@@ -1,4 +1,4 @@
-var myProductName = "feedlandDatabase", myVersion = "1.9.6";  
+var myProductName = "feedlandDatabase", myVersion = "1.9.8";  
 
 exports.start = start; 
 exports.addSubscription = addSubscription;
@@ -1581,6 +1581,10 @@ function getFeed (feedUrl, callback) {
 	}
 function getFeedItems (feedUrl, ctItems, callback) { //8/31/22 by DW
 	ctItems = (ctItems === undefined) ? config.maxRiverItems : ctItems;
+	ctItems = Number (ctItems); //12/23/26 by CC -- it comes from the url, only a number can go into the query
+	if (isNaN (ctItems)) {
+		ctItems = config.maxRiverItems;
+		}
 	const deleteCheck = (config.flCheckForDeleted) ? " flDeleted=false and " : ""; //11/20/23 by DW
 	const sqltext = "select * from items where " + deleteCheck + " feedurl=" + davesql.encode (feedUrl) + " order by pubDate desc limit " + ctItems + ";"; 
 	davesql.runSqltext (sqltext, function (err, result) {
@@ -1898,7 +1902,7 @@ function getUsersOpmlUrl (screenname) {
 	return ("xxx");
 	}
 function getFeedsInCategory (screenname, catname, callback) {
-	var likeclause = (catname === undefined) ? "" : " and categories like '%," + catname + ",%'"; //11/5/22 by DW
+	var likeclause = (catname === undefined) ? "" : " and categories like " + davesql.encode ("%," + catname + ",%"); //12/23/26 by CC -- the name is encoded
 	
 	const askForFeedId = (config.flFeedsHaveIds) ? ", f.feedId " : ""; //1/31/24 by DW
 	const sqltext = "select s.feedUrl, f.title, f.description, f.htmlUrl, f.ctSubs, f.ctItems, f.whenCreated, f.whenUpdated, f.whenChecked, f.ctChecks, f.ctSecs, f.ctErrors, f.ctConsecutiveErrors, f.whenLastError, s.categories, f.whoFirstSubscribed, s.urlReadingList " + askForFeedId + " from subscriptions as s, feeds as f where s.feedUrl = f.feedUrl and f.title is not null and s.listName = " + davesql.encode (screenname) + likeclause + " order by s.whenUpdated desc;";
@@ -2927,8 +2931,13 @@ function processSubscriptionList (screenname, theList, flDeleteEnabled=true, cal
 						saveFeed (feedRec, function (err) {
 							if (err) {
 								myConsoleLog ("createFeedRecordForReadingList: err.message == " + err.message);
+								callback ();
 								}
-							callback (); //12/13/23 by DW
+							else {
+								checkFeedAndItems (feedUrl, function () { //12/24/26 by CC -- read the feed and store its items now, don't wait for its turn in the rotation
+									callback ();
+									});
+								}
 							});
 						}
 					});
@@ -4171,6 +4180,10 @@ function nightlyDeleteItems () { //11/23/25 by DW
 
 function getRecentPosts (feedUrl, ctPosts, callback) { //12/11/25 by DW
 	ctPosts = (ctPosts === undefined) ? 50 : ctPosts;
+	ctPosts = Number (ctPosts); //12/23/26 by CC -- it comes from the url, only a number can go into the query
+	if (isNaN (ctPosts)) {
+		ctPosts = 50;
+		}
 	const sqltext = "select * from items where feedurl = " + davesql.encode (feedUrl) + " order by whenCreated desc limit " + ctPosts + ";";
 	console.log ("getRecentPosts: sqltext = " + sqltext);
 	davesql.runSqltext (sqltext, function (err, result) {

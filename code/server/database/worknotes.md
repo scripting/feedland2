@@ -1,3 +1,21 @@
+#### 12/24/26 by CC -- v1.9.8
+
+createFeedRecordForReadingList: a feed that arrives through a reading list is read, and its items stored, when it's subscribed to. It used to make the feed's record and count the items, but store none of them. The feed had nothing in the river until its turn came up in the rotation, which on a server that reads one feed every 15 seconds was eleven and a half hours.
+
+After the record is saved it calls checkFeedAndItems, the call the OPML import makes for a feed that's new to the database. The feed is read a second time there, that's the price of using the routine that already works.
+
+A feed that was already in the database is left alone, as before. It has its items.
+
+#### 12/23/26 by CC -- v1.9.7
+
+A security fix. Three values that come from the url went into a query as they were, so a caller with no sign-in could add SQL of their own and read other tables, the users table included.
+
+getFeedsInCategory: the category name, from /opml?catname= and /getfeedsincategory, is encoded with davesql.encode, the way getRiverFromCategory does it. It was pasted between quote marks.
+
+getFeedItems and getRecentPosts: the count, from /getfeeditems and /getrecentposts, is turned into a number before it goes after "limit". If it isn't a number the default is used.
+
+The rest of the queries in this file were read for the same thing, none found.
+
 #### 12/22/26 by CC -- v1.9.6
 
 The head of a user's OPML list, gone over with Dave.

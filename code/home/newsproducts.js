@@ -49,7 +49,7 @@ function viewNewsProductsPage () { //11/8/26 by CC -- the page at ?newsproducts=
 		const divButtons = $("<div class=\"divNewsProductsButtons\"></div>");
 		const buttonImport = $("<button class=\"btn\">Import...</button>");
 		const buttonNew = $("<button class=\"btn\">New product</button>");
-		addToolTip (buttonImport, "Open a news product file, one exported from FeedLand, in the editor. Nothing is saved until you click OK.");
+		addToolTip (buttonImport, "Upload a news product file. If you already have a product by that name, the file replaces it."); //12/24/26 by CC
 		addToolTip (buttonNew, "Click here to make a new news product.");
 		buttonImport.click (function () {
 			importNewsProduct ();
@@ -65,75 +65,39 @@ function viewNewsProductsPage () { //11/8/26 by CC -- the page at ?newsproducts=
 		divButtons.append (buttonImport).append (buttonNew);
 		return (divButtons);
 		}
-	function importNewsProduct () { //pick a file exported with the editor's Export... button, and open it in the editor as a new product
+	function importNewsProduct () { //12/24/26 by CC -- pick a news product file and upload it; a product you already have by that name is replaced
 		
-		/*  11/9/26 by CC -- Dave's design: import opens the editor with the
-			file's contents filled in, and nothing exists until you click OK;
-			"if you don't save it, no harm done." When the file's short name
-			is one you already have, the editor opens with -2 on the end of
-			it (then -3, and so on). The file is picked the way the OPML
-			import picks one, getOpmlDialog in code.js: a hidden file input.  */
+		/*  12/24/26 by CC -- Dave: the Import button does what
+			uploadNewsProductCommand does. It used to open the file in the
+			editor as a new product, with -2 on the end of the name when you
+			had one by that name, so there was no way to bring a changed file
+			back in over the product it came from. Now the file's name is the
+			product's short name, nba.json is nba, and the upload replaces. A
+			message says it uploaded, with anything wrong with its tabs, and
+			the list is read again. The function it replaces is the comment
+			after this one.  */
 		
-		function getFreeName (theName) { //the name, or the name with -2, -3... on the end when you already have one by that name
-			function isTaken (candidate) {
-				var flTaken = false;
-				theProducts.forEach (function (productRec) {
-					if (stringLower (productRec.name) == stringLower (candidate)) {
-						flTaken = true;
-						}
-					});
-				return (flTaken);
-				}
-			var candidate = theName, ct = 2;
-			while ((candidate.length > 0) && isTaken (candidate)) {
-				candidate = theName + "-" + ct;
-				ct++;
-				}
-			return (candidate);
-			}
-		function getImportedProduct (fileRec) { //the editor's record from the file's, every field present and of the right kind
-			function getString (theValue) {
-				return ((typeof theValue === "string") ? theValue : "");
-				}
-			const theTabs = new Array ();
-			fileRec.tabs.forEach (function (fileTab) {
-				if ((typeof fileTab === "object") && (fileTab !== null)) {
-					theTabs.push ({type: "category", catname: getString (fileTab.catname), title: getString (fileTab.title)});
-					}
-				});
-			if (theTabs.length == 0) {
-				theTabs.push ({type: "category", catname: "", title: ""});
-				}
-			return ({
-				name: getFreeName (getString (fileRec.name)),
-				title: getString (fileRec.title),
-				description: getString (fileRec.description),
-				image: getString (fileRec.image),
-				tabs: theTabs,
-				style: getString (fileRec.style),
-				script: getString (fileRec.script),
-				flPrivate: (fileRec.flPrivate === true)
-				});
-			}
 		const inputFile = $("<input type=\"file\" accept=\".json\" style=\"display: none;\">");
 		inputFile.change (function () {
 			if (this.files.length > 0) {
 				const theFile = this.files [0];
 				const reader = new FileReader ();
 				reader.onload = function () {
-					var fileRec;
-					try {
-						fileRec = JSON.parse (reader.result);
-						}
-					catch (err) {
-						alertDialog ("Can't import \"" + theFile.name + "\" because it isn't a JSON file.");
-						return;
-						}
-					if ((typeof fileRec !== "object") || (fileRec === null) || (typeof fileRec.name !== "string") || (!Array.isArray (fileRec.tabs))) {
-						alertDialog ("Can't import \"" + theFile.name + "\" because it isn't a news product file.");
-						return;
-						}
-					editNewsProduct (getImportedProduct (fileRec), true);
+					uploadNewsProductFile (theFile.name, reader.result, function (err, data) {
+						if (err) {
+							alertDialog (err.message);
+							}
+						else {
+							var message = "Uploaded \"" + theFile.name + "\".";
+							if (Array.isArray (data.tabErrors)) {
+								data.tabErrors.forEach (function (theError) { //a tab that can't be shown, its category has no feeds for one
+									message += " " + theError;
+									});
+								}
+							alertDialog (message);
+							viewList ();
+							}
+						});
 					};
 				reader.readAsText (theFile);
 				}
@@ -398,7 +362,7 @@ function viewNewsProductsPage () { //11/8/26 by CC -- the page at ?newsproducts=
 				return (divPrefs);
 				}
 			const paneBasic = addTab ("Basic", "idNewsProductBasic", "Edit the title and description of the news product, give it a unique name, and decide if you want it to be public.", true);
-			const paneTabs = addTab ("Tabs", "idNewsProductTabs", "Your news product can have one or more tabs. For each tab, the left column is the title the user sees, and the right column is the category that defines the feeds displayed in the tab.", false);
+			const paneTabs = addTab ("Tabs", "idNewsProductTabs", "Your news product can have one or more tabs. For each tab, the left column is the title the user sees, and the right column is the category that defines the feeds displayed in the tab, or more than one category, separated by commas.", false); //12/24/26 by CC
 			const paneAdvanced = addTab ("Advanced", "idNewsProductAdvanced", "Set the styles used in your news product and JavaScript code.", false);
 		
 		function addField (divPrefs, labelText, theInput) { //a row of the Settings dialog: label, then the input in div.input
@@ -469,10 +433,18 @@ function viewNewsProductsPage () { //11/8/26 by CC -- the page at ?newsproducts=
 				const theRow = $("<tr class=\"trNewsProductTab\"></tr>");
 				const inputTabTitle = $("<input type=\"text\" class=\"inputNewsProductTabTitle\" placeholder=\"The name on the tab.\">").val (tabRec.title);
 				const inputSource = $("<input type=\"text\" class=\"inputNewsProductSource\" placeholder=\"The category whose feeds the tab shows. More than one, separated by commas.\">").val (getSourceText (tabRec));
+				theRow.data ("tabRec", tabRec); //12/24/26 by CC -- the row remembers the tab it shows, so getProductFromForm can save it as the kind it is
+				if (tabRec.type === "feeds") { //12/24/26 by CC -- a tab that lists its feeds in the file; the box says so and can't be typed in
+					const ctFeeds = (Array.isArray (tabRec.feedUrls)) ? tabRec.feedUrls.length : 0;
+					inputSource.val ("A list of " + ctFeeds + " feeds. Edit it in the file.").prop ("readonly", true);
+					}
 				const spanChoose = $("<span class=\"spNewsProductChooseCategories\">(Edit)</span>"); //the feed info page's (Edit): a checklist of your categories
 				const aRemove = $("<a href=\"#\" class=\"aNewsProductRemoveTab\"><i class=\"fas fa-trash\"></i></a>");
 				addToolTip (spanChoose, "Choose categories for this tab from a list.", "right", true); //activated now: a row added with the plus comes after activateToolTips ran, so its tooltips never showed
 				addToolTip (aRemove, "Remove this row.", "right", true); //Dave, 11/8/26: the user sees a row, so call it that
+				if ((tabRec.type === "readinglist") || (tabRec.type === "feeds")) { //12/24/26 by CC -- the checklist is of categories, it has nothing to offer a tab that shows a reading list or a list of feeds
+					spanChoose.css ("visibility", "hidden");
+					}
 				spanChoose.click (function () {
 					chooseTabCategoriesDialog (inputSource.val (), inputTabTitle.val (), function (newCatnames) {
 						inputSource.val (newCatnames);
@@ -522,7 +494,20 @@ function viewNewsProductsPage () { //11/8/26 by CC -- the page at ?newsproducts=
 			const theTabs = new Array ();
 			tableTabs.find (".trNewsProductTab").each (function () {
 				const theRow = $(this);
-				const tabRec = {type: "category", catname: trimWhitespace (theRow.find (".inputNewsProductSource").val ())};
+				const savedTab = theRow.data ("tabRec"); //12/24/26 by CC -- the tab the row was made from; a tab keeps its kind. Every tab used to be saved as a category, which broke a product with a reading-list or feeds tab
+				const theSource = trimWhitespace (theRow.find (".inputNewsProductSource").val ());
+				var tabRec;
+				if ((savedTab !== undefined) && (savedTab.type === "feeds")) {
+					tabRec = {type: "feeds", feedUrls: savedTab.feedUrls}; //the box isn't typed in for this kind, the feeds are the ones the file listed
+					}
+				else {
+					if ((savedTab !== undefined) && (savedTab.type === "readinglist")) {
+						tabRec = {type: "readinglist", opmlUrl: theSource}; //the box holds the reading list's address
+						}
+					else {
+						tabRec = {type: "category", catname: theSource};
+						}
+					}
 				tabRec.title = trimWhitespace (theRow.find (".inputNewsProductTabTitle").val ());
 				theTabs.push (tabRec);
 				});
@@ -548,7 +533,7 @@ function viewNewsProductsPage () { //11/8/26 by CC -- the page at ?newsproducts=
 			var theError;
 			theProduct.tabs.forEach (function (tabRec, ix) {
 				if (theError === undefined) {
-					if (tabRec.catname.length === 0) {
+					if ((tabRec.type === "category") && (tabRec.catname.length === 0)) { //12/24/26 by CC -- a reading-list or feeds tab has no category to name
 						theError = "Can't save the news product because tab " + (ix + 1) + " doesn't say which category it shows.";
 						}
 					}

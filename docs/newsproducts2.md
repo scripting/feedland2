@@ -1,16 +1,20 @@
-# JSON-specified news products
+# News products
 
 <i>This page was written by Dave Winer and Claude. Claude maintains it.</i>
 
 A news product is a one-page website you create with FeedLand for people outside of FeedLand to read.
 
-We have a new way to do news products that's a lot simpler than the way we had it in previous versions of FeedLand. The product is one JSON file. You write it in a text editor, upload it to a FeedLand server where you have an account, and the page is on the web.
+### The process
 
-Previous methods of creating news products still work. We have a utility that converts old news products to the new format, and we suggest that people do this. It's described below.
+1. Create a JSON file on your own computer, in a text editor.
 
-### An example
+2. Upload it to FeedLand.
 
-<a href="http://nbariver.com/">nbariver.com</a> is made this way. This is its file, nbariver.json.
+3. View the result, a web page with an address you can give to anyone.
+
+### How to
+
+4. This is an example news product, a whole file, for <a href="http://nbariver.com/">nbariver.com</a>. Save it as nbariver.json.
 
 ```json
 {
@@ -24,10 +28,22 @@ Previous methods of creating news products still work. We have a utility that co
 			"catname": "nba"
 			}
 		],
-	"style": ".divRiverContent {\n\tborder: 1px solid silver;\n\tbackground-color: white;\n\t}\n",
+	"style": "",
 	"script": ""
 	}
 ```
+
+5. The file's name is the product's short name, and it's part of the page's address. nbariver.json is the product named nbariver. Use letters, numbers, dashes and underscores, and end the name with .json.
+
+6. Sign in to a FeedLand server where you have an account, and choose <i>News products...</i> from the first menu. You see a list of the news products you've created.
+
+7. Click <i>Import...</i> under the list and choose your file. A message says it uploaded, and the product is in the list.
+
+8. Click its name in the list to open the page. The address is the server, then /products/, your name, and the product's short name. For example https://feedland.org/products/dave/nbariver/. That's the link you give people.
+
+9. To change the product, edit the file and import it again. A product you already have by that name is replaced. Reload the page to see the change.
+
+That's all you need to get going. The rest of this page is the details.
 
 ### What's in the file
 
@@ -43,7 +59,9 @@ Previous methods of creating news products still work. We have a utility that co
 
 6. <i>script</i> is JavaScript that runs when the page opens.
 
-The file's name is the product's short name, and it's part of the page's address. nbariver.json is the product named nbariver. Use letters, numbers, dashes and underscores, and end the name with .json.
+7. <i>flPrivate</i> is optional. If it's true the product isn't published.
+
+Everything but <i>tabs</i> can be left empty.
 
 ### Specifying tabs
 
@@ -84,25 +102,27 @@ As a list of feeds, written in the file.
 
 If you leave out <i>title</i>, the tab is named for its category.
 
-### How to upload
+### If there's a mistake in the file
 
-For now the commands are typed in the browser's JavaScript console. They'll be in a menu later.
+You get a message that says what's wrong. For a mistake in the JSON it says the line and column.
 
-1. Sign in to your FeedLand server. There's a demo at <a href="https://demo.feedland.org/">demo.feedland.org</a> where anyone can sign up. It's a demo, it gets wiped from time to time.
+If a tab can't be shown, because the category has no feeds for example, the message after the upload says so, and the page says why where the news would be.
 
-2. Open the JavaScript console and type <code>uploadNewsProductCommand ()</code>
+### The News products page
 
-3. Choose your file in the dialog.
+<i>News products...</i> in the first menu opens the list of your products.
 
-4. The console says where the page is. The address is the server, then /products/, your name, and the product's short name. For example <a href="https://demo.feedland.org/products/dave/nbariver/">https://demo.feedland.org/products/dave/nbariver/</a>.
+1. Click a name to open the page as your readers see it.
 
-To change the product, edit the file and upload it again. A product you already have by that name is replaced. Reload the page to see the change.
+2. <i>(Edit)</i> after a name opens the product in a dialog, where you can change its title, description, short name, image, tabs, CSS and JavaScript without a file. The dialog works with tabs that show categories.
 
-If there's a mistake in the file, you get a message that says what's wrong. For a mistake in the JSON it says the line and column.
+3. <i>Export...</i> in the dialog saves the product as a JSON file, the same kind of file you import.
 
-### Your list of news products
+4. <i>New product</i> opens the dialog with nothing in it, if you'd rather start there than with a file.
 
-Type <code>listNewsProductsCommand ()</code> in the console. You see a list of the products you've created. Click a name to open its page. Click the trashcan at the end of a row to delete the product. It asks first.
+5. <i>Import...</i> uploads a file, as described above.
+
+6. The trashcan at the end of a row deletes the product. It asks first. The page comes down with it.
 
 ### What's on the page
 
@@ -110,11 +130,25 @@ The image, title and tagline are at the top.
 
 The XML button at the top right links to the list of feeds for the tab you're looking at. It isn't shown for a tab that lists its feeds in the file.
 
-Under that is the news, looking the way it does in FeedLand. The news is current each time the page is loaded.
+Under that is the row of tabs, if there's more than one, and the news, looking the way it does in FeedLand. The news is current each time the page is loaded.
+
+Anyone can read the page. They don't need a FeedLand account.
+
+### Giving a product to someone else
+
+Give them the file. They import it into their own account. A tab that shows a category needs feeds in a category of that name in their account, and a tab that shows a reading list needs them to be subscribed to it.
+
+### From the JavaScript console
+
+Two commands can be typed in the browser's JavaScript console.
+
+<code>uploadNewsProductCommand ()</code> does what the Import... button does, and reports in the console.
+
+<code>listNewsProductsCommand ()</code> shows a list of your products with when each was created and modified, and a link to its JSON source.
 
 ### Converting an old news product
 
-If you have a news product specified in an OPML template, there's a utility that converts it to a JSON file. It's a Node app, convertNewsProduct, in the utils folder of the FeedLand repo.
+Previous methods of creating news products still work. If you have a news product specified in an OPML template, there's a utility that converts it to a JSON file. It's a Node app, convertNewsProduct, in the utils folder of the FeedLand repo.
 
 <code>node convertnewsproduct.js http://scripting.com/publicfolder/feedland/products/nbariver.opml</code>
 
@@ -125,7 +159,5 @@ The html section of an old template isn't carried over.
 ### Notes
 
 You should be subscribed to a feed in FeedLand for it to appear in a tab. If no one on the server is subscribed to a feed, FeedLand doesn't check it, and no news appears for it.
-
-If a tab can't be shown, because the category has no feeds for example, the page says why where the news would be.
 
 FeedLand on the desktop doesn't publish news products. A product there is a page on your own machine. To put it on the web, upload its file to a FeedLand server.

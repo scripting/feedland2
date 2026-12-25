@@ -1,4 +1,4 @@
-const myVersion = "1.9.6", myProductName = "feedland"; 
+const myVersion = "1.9.8", myProductName = "feedland"; 
 
 exports.start = start; //1/18/23 by DW
 
