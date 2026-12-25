@@ -362,7 +362,7 @@ function viewNewsProductsPage () { //11/8/26 by CC -- the page at ?newsproducts=
 				return (divPrefs);
 				}
 			const paneBasic = addTab ("Basic", "idNewsProductBasic", "Edit the title and description of the news product, give it a unique name, and decide if you want it to be public.", true);
-			const paneTabs = addTab ("Tabs", "idNewsProductTabs", "Your news product can have one or more tabs. For each tab, the left column is the title the user sees, and the right column is the category that defines the feeds displayed in the tab, or more than one category, separated by commas.", false); //12/24/26 by CC
+			const paneTabs = addTab ("Tabs", "idNewsProductTabs", "Each row is a tab on your page. The left column is the tab's title, the right column is the category whose feeds it shows. Click + to add a tab.", false); //12/25/26 by CC
 			const paneAdvanced = addTab ("Advanced", "idNewsProductAdvanced", "Set the styles used in your news product and JavaScript code.", false);
 		
 		function addField (divPrefs, labelText, theInput) { //a row of the Settings dialog: label, then the input in div.input
@@ -432,7 +432,7 @@ function viewNewsProductsPage () { //11/8/26 by CC -- the page at ?newsproducts=
 			function addTabRow (tabRec, flSetFocus) {
 				const theRow = $("<tr class=\"trNewsProductTab\"></tr>");
 				const inputTabTitle = $("<input type=\"text\" class=\"inputNewsProductTabTitle\" placeholder=\"The name on the tab.\">").val (tabRec.title);
-				const inputSource = $("<input type=\"text\" class=\"inputNewsProductSource\" placeholder=\"The category whose feeds the tab shows. More than one, separated by commas.\">").val (getSourceText (tabRec));
+				const inputSource = $("<input type=\"text\" class=\"inputNewsProductSource\" placeholder=\"The category it shows.\">").val (getSourceText (tabRec)); //12/25/26 by CC -- short, the box is half the row now
 				theRow.data ("tabRec", tabRec); //12/24/26 by CC -- the row remembers the tab it shows, so getProductFromForm can save it as the kind it is
 				if (tabRec.type === "feeds") { //12/24/26 by CC -- a tab that lists its feeds in the file; the box says so and can't be typed in
 					const ctFeeds = (Array.isArray (tabRec.feedUrls)) ? tabRec.feedUrls.length : 0;

@@ -108,7 +108,10 @@
 	margin-bottom: 0;
 	}
 .tableNewsProductTabs .tdNewsProductSource {
-	width: 100%;
+	width: 50%; /*12/25/26 by CC -- half the row, the title's cell has the other half; was 100%*/
+	}
+.tableNewsProductTabs td:first-child { /*12/25/26 by CC -- the title's cell, the same width as the category's. Dave: the right one being wider raises a question*/
+	width: 50%;
 	}
 .tableNewsProductTabs td {
 	border: none;
@@ -123,7 +126,8 @@
 	margin-left: 0;
 	}
 .tableNewsProductTabs .inputNewsProductTabTitle {
-	width: 200px;
+	width: calc(100% - 10px); /*12/25/26 by CC -- as wide as the category's box; was 200px*/
+	box-sizing: border-box;
 	}
 .tableNewsProductTabs .inputNewsProductSource {
 	width: calc(100% - 10px);

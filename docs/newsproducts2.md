@@ -67,7 +67,9 @@ Everything but <i>tabs</i> can be left empty.
 
 A tab displays the news from a collection of feeds, newest first. There are three ways to say which feeds.
 
-As a category. The tab shows the feeds you've put in that category. <i>catname</i> can be more than one category, separated by commas.
+As a category. The tab shows the feeds you've put in that category.
+
+<i>catname</i> can be more than one category, separated by commas. That's still one tab, with the news from those categories mixed together. For two tabs, put two items in the list.
 
 ```json
 {
@@ -114,7 +116,7 @@ If a tab can't be shown, because the category has no feeds for example, the mess
 
 1. Click a name to open the page as your readers see it.
 
-2. <i>(Edit)</i> after a name opens the product in a dialog, where you can change its title, description, short name, image, tabs, CSS and JavaScript without a file. The dialog works with tabs that show categories.
+2. <i>(Edit)</i> after a name opens the product in a dialog, where you can change its title, description, short name, image, tabs, CSS and JavaScript without a file. In its Tabs pane each row is a tab on the page, the tab's title on the left and its category on the right. Click + to add a tab. The dialog works with tabs that show categories.
 
 3. <i>Export...</i> in the dialog saves the product as a JSON file, the same kind of file you import.
 

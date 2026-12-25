@@ -1,3 +1,137 @@
+#### 12/25/26; 12:03:09 PM by CC -- v1.9.9
+
+Small changes in the Tabs pane of the news product dialog, Dave, 12/25/26.
+
+The two boxes in a row are the same width. The right one was wider, which raised a question.
+
+The sentence at the top says each row is a tab on the page, and that + adds a tab. It used to mention commas, which read as the way to add tabs. More than one category in a tab still works, it's in the docs.
+
+The number skips 1.9.8, which is the server's.
+
+#### 12/24/26; 1:34:58 PM by CC -- v1.9.7
+
+Two more loose ends on news products, Dave, 12/24/26.
+
+The sentence at the top of the Tabs pane of the news product dialog says the right column can be more than one category, separated by commas.
+
+The dialog keeps a tab's kind. It used to save every tab as a category tab, which broke a product with a reading-list tab or a feeds tab when you opened it and clicked OK. A reading-list tab shows the list's address in the box. A feeds tab says it's a list of feeds to edit in the file, and its feeds are saved as they were.
+
+#### 12/24/26; 12:28:23 PM by CC -- v1.9.6
+
+Loose ends on news products, Dave, 12/24/26.
+
+News products... is in the first menu, under a separator after My news... and My feed list..., in place of My news product... It opens the News products page. It's out of the temporary sub-menu in Tools.
+
+The Import... button on the News products page uploads the file: a product you already have by that name is replaced, a message says it uploaded, and the list is read again. The file's name is the product's short name, as with uploadNewsProductCommand.
+
+The table on the News products page is as wide as what's in it, where it was 600px with a blank space in the middle.
+
+#### 12/20/26; 11:17:30 AM by CC -- v1.9.5
+
+The Server versions... command in the system menu is now Software versions... Dave, 12/20/26.
+
+#### 12/19/26; 5:53:53 PM by CC -- v1.9.4
+
+A river link that names a category shows that category's news. For a user with fewer than two categories on their home page, a link like /?river=true&screenname=dave&catname=nyt showed all of the user's news, under a title that said nyt.
+
+#### 12/19/26; 5:51:24 PM by CC -- v1.9.3
+
+The Server versions dialog names the database the server runs, SQLite or MySQL. It said MySQL on a SQLite server, with SQLite's version number. The server says which in a new macro, databaseName, from feedland2 1.9.3; on an older server the line says Database.
+
+
+
+The FeedLand Database line is gone from the dialog. The database code is part of the same package as the server now, with the same number.
+
+#### 12/19/26; 5:10:21 PM by CC -- v1.9.2
+
+A browser whose saved sign-in isn't valid anymore gets the signed-off home page, quietly. Before, the page said "Can't run the app because there was an error loading your preferences" and stopped, and there was no way to sign off from there.
+
+
+
+It happens when the server has no user with the email address the browser saved, or the code it saved isn't that user's. Everyone signed on to the old feedland.org is in that spot when the domain moves to the new server, which gave nobody a code. Dave hit it on que.feedland.org and on his iPad.
+
+
+
+When the server refuses the call for prefs at startup for one of those two reasons, the page deletes the saved sign-in and loads again, signed off. Any other error loading prefs gets the message it always got.
+
+#### 12/19/26; 11:18:30 AM by CC -- v1.9.1
+
+The About FeedLand... command in the system menu is now Server versions... It opens the same dialog. Dave, 12/19/26: the name is more accurate, and it leaves room for a real About dialog.
+
+#### 12/19/26; 11:15:37 AM by CC -- v1.9.0
+
+The version number goes from 0.8.17 to 1.9.0, and nothing else changes. Dave, 12/19/26: the page's number moves up beside the server's, feedland2 1.9.1. They stay separate numbers, and at one point both become 2.0.0.
+
+This is the first version FeedLand 2 servers get from S3, at /scripting.com/code/feedland/home/dev/. The shipping config.json reads the page from there since today; before that it read the old page, 0.6.2, from /scripting.com/code/feedland/home/.
+
+#### 12/5/26; 4:09:14 PM by CC -- v0.8.17
+
+listNewsProductsCommand's list has three more columns: Created, Modified, and Source, a link that opens the product's JSON in a new tab. The dates are shown with getUpdateableTime, as on the Reading lists page, and like that page's dates they're on the right and left out on a phone.
+
+#### 12/5/26; 12:46:01 PM by CC -- v0.8.16
+
+listNewsProductsCommand, in newsproducts.js. A list of your news products, laid out the way Recent users is: each name links to its page, and a trashcan at the end of the row deletes the product after asking "Delete this news product?". No menu item yet, it's typed in the JavaScript console, like uploadNewsProductCommand.
+
+saveNewsProduct, in api.js, sends the product with servercall as a jsontext param, the way new posts and settings are sent. When the server refuses a product, a file with no tabs for one, its message comes back and the upload shows it. Before, nothing happened.
+
+#### 12/4/26; 5:07:00 PM by CC -- v0.8.15
+
+uploadNewsProductCommand, in newsproducts.js. It picks a news product file, a .json file, and saves it on the server as the signed-in user's product. The file's name is the product's short name; if you already have a product by that name the upload replaces it. A mistake in the file gets a message with the line and column. There's no menu item for it yet, it's typed in the JavaScript console. For the server FeedLand, where a user can't put a file in a folder the way they can on the desktop.
+
+#### 12/4/26; 4:39:41 PM by CC -- v0.8.14
+
+The page stays on http at any localhost address. startup sent the page to https unless the server's address was exactly localhost:1452, so a FeedLand on any other local port came up blank, nothing answers https there. Found starting the server FeedLand on port 1453 beside the desktop one on 1452. On a server with a real domain nothing changes.
+
+This version also carries the wording changes on the News products page made on 12/3, which had no version of their own.
+
+#### 12/2/26; 11:41:20 AM by CC -- v0.8.13
+
+Sign off is disabled in the desktop app. The app has no sign-in, and the command led to the welcome page with Sign up and Sign on, which do nothing useful there. Dave's ruling: disabled, until he reviews the menus. updateIdentityMenuItems grays the menu item and signOffCommand does nothing when the page is in the app (window.feedlandApp is there). On the web both work as before.
+
+#### 11/9/26; 10:06:29 AM by CC -- v0.8.12
+
+News products, round ten: Export and Import. Export... at the left of the editor's footer saves the news product as a file, <shortname>.json, the same JSON the editor works with. Import... beside New product on the News products page opens such a file in the editor as a new product; nothing is saved until you click OK, and if you already have a product with that short name the imported one gets -2 on the end.
+
+#### 11/9/26; 9:27:10 AM by CC -- v0.8.11
+
+News products, round nine. On the list page, "(Edit)" after the name opens the editor, as on the feed info page; the trashcan is light gray. In the editor, "(Edit)" after a tab's category box opens a checklist of the categories your feeds are in, three across; check some, click OK and they go in the box, comma-separated, with any name you typed that isn't on the list kept. Every control has a tooltip, in the user's words: the trashcan in a Tabs row says "Remove this row.", and rows added with the plus button have their tooltips now.
+
+#### 11/8/26; 3:25:53 PM by CC -- v0.8.10
+
+News products, round eight. The editor keeps a draft of what you've typed, in the browser, a second after you stop; if you close it and open it again the fields are as you left them, and the draft goes when the product is saved. A tab can name more than one category, separated by commas, and shows the feeds of all of them (feedland 0.8.3). The New product button lines up with the trashcan, the tab row's trashcan is light gray, and the CSS and JavaScript boxes start farther left.
+
+#### 11/8/26; 2:51:40 PM by CC -- v0.8.9
+
+News products, round seven. The page no longer asks whether you'd like to start a product; the empty table and the New product button say it. The short name is suggested from the title until you type one. The pointer shows over anything with a tooltip, and the tooltips in the editor are FeedLand's own. In the Tabs pane the boxes line up with the sentence above them, the plus is under them at the left, and the trashcans are the link color.
+
+#### 11/8/26; 2:16:13 PM by CC -- v0.8.8
+
+News products, round six. On the page: when you have none, a dialog offers to start one, and the line saying you have none sits beside the New product button; more room under the explain text. In the editor: a plus button adds a tab, the rows of tabs line up with the sentence above them, the category is typed into a plain box (no suggestions, no reading lists), the CSS and JavaScript boxes are centered, Cancel and OK are the size and spacing of the other dialogs' buttons, and the tooltips inside the dialog show (they were behind it).
+
+#### 11/8/26; 1:17:13 PM by CC -- v0.8.7
+
+News products, round five: the page has one shape whether you have products or not. A first-time user sees the explain text, the table's header row with nothing under it, and the New product button under it at the right, the way the Reading lists page looks before you've subscribed to any. The editor leaves the page however it's closed, the Escape key included.
+
+#### 11/8/26; 1:02:36 PM by CC -- v0.8.6
+
+News products, round four: a New product button at the lower right under the list in place of "+ Product", a New tab button at the lower right under the rows in place of "+ Tab". The editor's rows have more room between them and after the last one, and the sentence at the top of each tab sits inside the fields' edges. The Private checkbox says Private; what it means is in its tooltip.
+
+#### 11/8/26; 12:41:22 PM by CC -- v0.8.5
+
+News products, round three, the same afternoon: the page and the editor dressed in the product's own clothes. The editor is built from the Settings dialog's own markup and classes, so it looks like Settings because it is Settings' parts: the same tab bar, label column, field width, type and footer, Cancel and OK. The page is built the way the Reading lists page is, with the feed list page's "+ Feed" button beside the explain text as "+ Product", and a "+ Tab" button in the editor's Tabs pane. The text in the editor is written for a user. Nothing else changed in what it does.
+
+#### 11/8/26; 11:47:56 AM by CC -- v0.8.4
+
+News products, round two, from Dave's review of the 11/7 build. The list of your news products is a page now, like Reading lists, at ?newsproducts=true; Tools > News products... goes there. Columns Name, Tabs and When; the name opens the page as readers see it (the local copy for a private product), a pencil after it opens the editor, a trashcan at the end of the row deletes the product after a confirm dialog, and a plus button under the table makes a new one.
+
+The editor is the one dialog. No title; each tab opens with a sentence saying what you do there, as Settings does. Basic is Title, Description, Short name, Image URL, Private, all in one font. Tabs is laid out like Drummer's attribute editor: a row per tab with the title and the source, a trashcan to remove it, a plus button to add one. The source is typed into a box with your categories and reading lists as suggestions, so a tab can name a category that doesn't exist yet. Advanced has friendlier placeholders. Delete left the editor. Tooltips on the controls.
+
+#### 11/7/26; 7:42:35 PM by CC -- v0.8.3
+
+The News products dialog, redesigned at Dave's ask. The list of products is laid out like the Reading lists page: a table with Name, Tabs and Published. Click the name to edit the product, click the time to open the page. A lock after the name means the product is private, a warning sign means one of its tabs can't be shown; the reason is in the tooltip. The addresses aren't shown any more, and there are no buttons in the rows.
+
+The editor has three tabs, like Settings: Basic (short name, title, description, image, private), Tabs (the tabs of the page, add and remove them) and Advanced (CSS and JavaScript). Delete is in the editor's footer, on the left; click it once to be asked, again to do it. Cancel and Save are on the right. All the footer buttons are the same width.
+
 #### 11/2/26; 11:35:57 AM by CC -- v0.8.2
 
 The News products dialog's category menu lists the categories your feeds are actually in, the ones the Cats menu shows, instead of the Categories field in Settings. Dave's ruling 11/2/26. They come from globals.sortedSubs; the dialog asks for the subscription list first, the way the Cats menu does, so it works before the list has loaded.

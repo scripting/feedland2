@@ -17,6 +17,15 @@
 	"urlWorknotes": "https://github.com/scripting/feedland2/blob/main/code/server/worknotes.md",
 	"items": [
 		{
+			"version": "1.9.9",
+			"when": "2026-12-25T17:05:11.925Z",
+			"urlWorknotes": "https://github.com/scripting/feedland2/blob/main/code/home/worknotes.md",
+			"worknotesAnchor": "122526-120309-pm-by-cc----v199",
+			"markdown": [
+				"Small changes in the UI for [News Products](https://github.com/scripting/feedland2/blob/main/docs/newsproducts2.md)."
+				]
+			},
+		{
 			"version": "1.9.8",
 			"when": "2026-12-25T16:13:36.751Z",
 			"worknotesAnchor": "122426-by-cc----198",

@@ -29,6 +29,16 @@
 	<body>
 		<outline text="/scripting.com/code/feedland/home/dev/">
 			<outline text="worknotes.md">
+				<outline text="#### 12/25/26; 12:03:09 PM by CC -- v1.9.9">
+					<outline text="Small changes in the Tabs pane of the news product dialog, Dave, 12/25/26.">
+					</outline>
+					<outline text="The two boxes in a row are the same width. The right one was wider, which raised a question.">
+					</outline>
+					<outline text="The sentence at the top says each row is a tab on the page, and that + adds a tab. It used to mention commas, which read as the way to add tabs. More than one category in a tab still works, it's in the docs.">
+					</outline>
+					<outline text="The number skips 1.9.8, which is the server's.">
+					</outline>
+				</outline>
 				<outline text="#### 12/24/26; 1:34:58 PM by CC -- v1.9.7">
 					<outline text="Two more loose ends on news products, Dave, 12/24/26.">
 					</outline>
@@ -25826,7 +25836,13 @@
 					</outline>
 				</outline>
 				<outline text=".tableNewsProductTabs .tdNewsProductSource {">
-					<outline text="width: 100%;">
+					<outline text="width: 50%; /*12/25/26 by CC -- half the row, the title's cell has the other half; was 100%*/">
+					</outline>
+					<outline text="}">
+					</outline>
+				</outline>
+				<outline text=".tableNewsProductTabs td:first-child { /*12/25/26 by CC -- the title's cell, the same width as the category's. Dave: the right one being wider raises a question*/">
+					<outline text="width: 50%;">
 					</outline>
 					<outline text="}">
 					</outline>
@@ -25856,7 +25872,9 @@
 					</outline>
 				</outline>
 				<outline text=".tableNewsProductTabs .inputNewsProductTabTitle {">
-					<outline text="width: 200px;">
+					<outline text="width: calc(100% - 10px); /*12/25/26 by CC -- as wide as the category's box; was 200px*/">
+					</outline>
+					<outline text="box-sizing: border-box;">
 					</outline>
 					<outline text="}">
 					</outline>
@@ -26063,6 +26081,10 @@
 						</outline>
 						<outline text="12/24/26; 1:34:58 PM by CC">
 							<outline text="12/24/26, two more loose ends, Dave. In editNewsProduct, the dialog: the sentence at the top of the Tabs pane mentions more than one category, separated by commas. And a tab keeps its kind: addTabRow stores the tab on its row, getProductFromForm saves a reading-list tab as a reading list with the address in the box and a feeds tab with the feeds it came with, checkForm asks only a category tab for a category. Before, every tab was saved as a category, so opening a product made from a file with a reading-list tab and clicking OK broke it.">
+							</outline>
+						</outline>
+						<outline text="12/25/26; 12:03:09 PM by CC">
+							<outline text="12/25/26, the Tabs pane of the dialog, Dave. He typed two categories with a comma in one row thinking that made two tabs. In editNewsProduct the sentence at the top says each row is a tab and + adds one, and the placeholder in the right box doesn't mention commas. In newsproducts.css the two boxes are the same width.">
 							</outline>
 						</outline>
 					</outline>
@@ -26920,7 +26942,9 @@
 							</outline>
 							<outline text="const paneBasic = addTab (&quot;Basic&quot;, &quot;idNewsProductBasic&quot;, &quot;Edit the title and description of the news product, give it a unique name, and decide if you want it to be public.&quot;, true);">
 							</outline>
-							<outline text="const paneTabs = addTab (&quot;Tabs&quot;, &quot;idNewsProductTabs&quot;, &quot;Your news product can have one or more tabs. For each tab, the left column is the title the user sees, and the right column is the category that defines the feeds displayed in the tab, or more than one category, separated by commas.&quot;, false); //12/24/26 by CC">
+							<outline text="const paneTabs = addTab (&quot;Tabs&quot;, &quot;idNewsProductTabs&quot;, &quot;Each row is a tab on your page. The left column is the tab's title, the right column is the category whose feeds it shows. Click + to add a tab.&quot;, false); //12/25/26 by CC">
+							</outline>
+							<outline text="const paneTabs = addTab (&quot;Tabs&quot;, &quot;idNewsProductTabs&quot;, &quot;Your news product can have one or more tabs. For each tab, the left column is the title the user sees, and the right column is the category that defines the feeds displayed in the tab, or more than one category, separated by commas.&quot;, false); //12/24/26 by CC" isComment="true">
 							</outline>
 							<outline text="const paneTabs = addTab (&quot;Tabs&quot;, &quot;idNewsProductTabs&quot;, &quot;Your news product can have one or more tabs. For each tab, the left column is the title the user sees, and the right column is the category that defines the feeds displayed in the tab.&quot;, false);" isComment="true">
 							</outline>
@@ -27061,7 +27085,9 @@
 								</outline>
 								<outline text="const inputTabTitle = $(&quot;&lt;input type=\&quot;text\&quot; class=\&quot;inputNewsProductTabTitle\&quot; placeholder=\&quot;The name on the tab.\&quot;&gt;&quot;).val (tabRec.title);">
 								</outline>
-								<outline text="const inputSource = $(&quot;&lt;input type=\&quot;text\&quot; class=\&quot;inputNewsProductSource\&quot; placeholder=\&quot;The category whose feeds the tab shows. More than one, separated by commas.\&quot;&gt;&quot;).val (getSourceText (tabRec));">
+								<outline text="const inputSource = $(&quot;&lt;input type=\&quot;text\&quot; class=\&quot;inputNewsProductSource\&quot; placeholder=\&quot;The category it shows.\&quot;&gt;&quot;).val (getSourceText (tabRec)); //12/25/26 by CC -- short, the box is half the row now">
+								</outline>
+								<outline text="const inputSource = $(&quot;&lt;input type=\&quot;text\&quot; class=\&quot;inputNewsProductSource\&quot; placeholder=\&quot;The category whose feeds the tab shows. More than one, separated by commas.\&quot;&gt;&quot;).val (getSourceText (tabRec));" isComment="true">
 								</outline>
 								<outline text="theRow.data (&quot;tabRec&quot;, tabRec); //12/24/26 by CC -- the row remembers the tab it shows, so getProductFromForm can save it as the kind it is">
 								</outline>
@@ -28317,7 +28343,9 @@
 				</outline>
 				<outline text="">
 				</outline>
-				<outline text="const feedlandHomeVersion = &quot;1.9.7&quot;; //12/24/26 by CC">
+				<outline text="const feedlandHomeVersion = &quot;1.9.9&quot;; //12/25/26 by CC">
+				</outline>
+				<outline text="const feedlandHomeVersion = &quot;1.9.7&quot;; //12/24/26 by CC" isComment="true">
 				</outline>
 				<outline text="const feedlandHomeVersion = &quot;1.9.6&quot;; //12/24/26 by CC" isComment="true">
 				</outline>
@@ -33505,7 +33533,7 @@
 										</outline>
 									</outline>
 									<outline text="&lt;div class=&quot;navbar-inner&quot;&gt;">
-										<outline text="&lt;div class=&quot;divFeedlandVersionNumber&quot;&gt;v1.9.7&lt;/div&gt;">
+										<outline text="&lt;div class=&quot;divFeedlandVersionNumber&quot;&gt;v1.9.9&lt;/div&gt;">
 										</outline>
 										<outline text="&lt;div class=&quot;container&quot;&gt;">
 											<outline text="&lt;button type=&quot;button&quot; class=&quot;btn btn-navbar&quot; data-toggle=&quot;collapse&quot; data-target=&quot;.nav-collapse&quot;&gt;">

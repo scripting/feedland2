@@ -39,9 +39,13 @@
 	7. This folder is in the feedland2 repo, code/utils/releasesFeed, with
 	   a package.json; npm install, then node buildfeed.js.
 
+	8. 12/25/26: a release can be of the page alone, with no change to
+	   the server. Its notes are in the page's worknotes.md, so an item
+	   can have its own urlWorknotes. Without one it's the server's.
+
 	By CC, 12/22/26.  */
 
-const myVersion = "0.4.3", myProductName = "feedlandFeed";
+const myVersion = "0.4.4", myProductName = "feedlandFeed";
 
 const fs = require ("fs");
 const rss = require ("daverss");
@@ -105,7 +109,8 @@ function getFeedXml (theFeed) {
 				}
 			markdowntext += theLine;
 			});
-		const urlNotes = theFeed.urlWorknotes + "#" + theRelease.worknotesAnchor; //the item's address
+		const urlWorknotes = (theRelease.urlWorknotes === undefined) ? theFeed.urlWorknotes : theRelease.urlWorknotes; //12/25/26 by CC -- a release of the page has its notes in the page's worknotes.md
+		const urlNotes = urlWorknotes + "#" + theRelease.worknotesAnchor; //the item's address
 		feedItems.push ({
 			title: "FeedLand v" + theRelease.version,
 			text: marked (markdowntext).trim (),
