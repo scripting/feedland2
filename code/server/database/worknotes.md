@@ -18,7 +18,7 @@ The rest of the queries in this file were read for the same thing, none found.
 
 #### 12/22/26 by CC -- v1.9.6
 
-The head of a user's OPML list, gone over with Dave.
+Changes to the head of a user's OPML list.
 
 The title is like the heading of the page the list comes from: "dave > feeds", and for a category "dave > feeds > tech". It was "dave" and "dave/tech". The prior art is FeedLand itself.
 
@@ -30,11 +30,11 @@ One thing that follows: a FeedLand that has one of these lists as a reading list
 
 #### 12/22/26 by CC -- v1.9.5
 
-The description of a user's OPML list says "List created by FeedLand v1.9.5." It said feedlandDatabase, the name of this code, which means nothing to a user. Dave asked for it 12/20/26. The change is in getUserOpmlSubscriptions.
+The description of a user's OPML list says "List created by FeedLand v1.9.5." It said feedlandDatabase, the name of this code, which means nothing to a user. The change is in getUserOpmlSubscriptions.
 
 #### 12/22/26 by CC -- v1.9.4
 
-A user's OPML list has a line for each reading list the user is subscribed to. It's a node of type include, its url is the reading list's, its text is the list's title, as in the OPML 2.0 spec. Dave decided it 12/20/26.
+A user's OPML list has a line for each reading list the user is subscribed to. It's a node of type include, its url is the reading list's, its text is the list's title, as in the OPML 2.0 spec.
 
 The feeds that come to the user from a reading list were already left out of the list, and still are. The include line stands for them, so the list says everything the user is subscribed to.
 
@@ -50,7 +50,7 @@ flCheckZeroSubsFeeds is respected by the rssCloud code. When it's false, renewNe
 
 #### 12/19/26 by CC -- v1.9.2
 
-The river works for a user with more than 500 feeds on SQLite. It answered with an error, "too many terms in compound SELECT". Dave found it on que.feedland.org when he subscribed scripting to a reading list, which gave it 737 feeds.
+The river works for a user with more than 500 feeds on SQLite. It answered with an error, "too many terms in compound SELECT". It was found on que.feedland.org when a user was subscribed to a reading list, which gave it 737 feeds.
 
 To make a river, getSqlForListofUrls hands the database the list of feeds as a table to join with the items. It wrote the table as one SELECT per feed joined by UNION ALL, and SQLite refuses more than 500 of those in one query. On SQLite the table is now written as a VALUES list, which has no such limit. MySQL gets the form it had.
 

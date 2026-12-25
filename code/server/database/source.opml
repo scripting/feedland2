@@ -41,7 +41,7 @@
 					<outline text="The rest of the queries in this file were read for the same thing, none found."/>
 					</outline>
 				<outline text="#### 12/22/26; 11:54:52 AM by CC -- v1.9.6">
-					<outline text="The head of a user's OPML list, gone over with Dave."/>
+					<outline text="Changes to the head of a user's OPML list."/>
 					<outline text=""/>
 					<outline text="The title is like the heading of the page the list comes from: &quot;dave &gt; feeds&quot;, and for a category &quot;dave &gt; feeds &gt; tech&quot;. It was &quot;dave&quot; and &quot;dave/tech&quot;. The prior art is FeedLand itself."/>
 					<outline text=""/>
@@ -52,10 +52,10 @@
 					<outline text="One thing that follows: a FeedLand that has one of these lists as a reading list shows the new title for it, when it next reads the list."/>
 					</outline>
 				<outline text="#### 12/22/26; 10:47:01 AM by CC -- v1.9.5">
-					<outline text="The description of a user's OPML list says &quot;List created by FeedLand v1.9.5.&quot; It said feedlandDatabase, the name of this code, which means nothing to a user. Dave asked for it 12/20/26. The change is in getUserOpmlSubscriptions."/>
+					<outline text="The description of a user's OPML list says &quot;List created by FeedLand v1.9.5.&quot; It said feedlandDatabase, the name of this code, which means nothing to a user. The change is in getUserOpmlSubscriptions."/>
 					</outline>
 				<outline text="#### 12/22/26; 10:30:53 AM by CC -- v1.9.4">
-					<outline text="A user's OPML list has a line for each reading list the user is subscribed to. It's a node of type include, its url is the reading list's, its text is the list's title, as in the OPML 2.0 spec. Dave decided it 12/20/26."/>
+					<outline text="A user's OPML list has a line for each reading list the user is subscribed to. It's a node of type include, its url is the reading list's, its text is the list's title, as in the OPML 2.0 spec."/>
 					<outline text=""/>
 					<outline text="The feeds that come to the user from a reading list were already left out of the list, and still are. The include line stands for them, so the list says everything the user is subscribed to."/>
 					<outline text=""/>
@@ -69,7 +69,7 @@
 					<outline text="flCheckZeroSubsFeeds is respected by the rssCloud code. When it's false, renewNextSubscriptionIfReady doesn't renew the rssCloud request for a feed nobody is subscribed to, and a ping for such a feed doesn't get it read; that's the new function, checkFeedAfterCloudPing. The regular checker, findLeastRecentlyCheckedFeed, already respected the setting."/>
 					</outline>
 				<outline text="#### 12/19/26; 5:07:10 PM by CC -- v1.9.2">
-					<outline text="The river works for a user with more than 500 feeds on SQLite. It answered with an error, &quot;too many terms in compound SELECT&quot;. Dave found it on que.feedland.org when he subscribed scripting to a reading list, which gave it 737 feeds."/>
+					<outline text="The river works for a user with more than 500 feeds on SQLite. It answered with an error, &quot;too many terms in compound SELECT&quot;. It was found on que.feedland.org when a user was subscribed to a reading list, which gave it 737 feeds."/>
 					<outline text=""/>
 					<outline text="To make a river, getSqlForListofUrls hands the database the list of feeds as a table to join with the items. It wrote the table as one SELECT per feed joined by UNION ALL, and SQLite refuses more than 500 of those in one query. On SQLite the table is now written as a VALUES list, which has no such limit. MySQL gets the form it had."/>
 					</outline>

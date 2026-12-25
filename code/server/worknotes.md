@@ -30,7 +30,7 @@ The river works for a user with more than 500 feeds on SQLite. The change is in 
 
 #### 12/7/26 by CC -- 1.9.1
 
-A news product's page calls hitCounter when it opens, so it's counted at counters.scripting.com. The old page, riverclient, called it at the end of its startup, and the call was left out when the page was rewritten to be made by the server. Dave found it when his converted products didn't show up in the counters.
+A news product's page calls hitCounter when it opens, so it's counted at counters.scripting.com. The old page, riverclient, called it at the end of its startup, and the call was left out when the page was rewritten to be made by the server. It was found when converted products didn't show up in the counters.
 
 It's called with no params, as the old page called it, so what's counted is the address the reader is at. A product with a domain of its own counts as that domain.
 
@@ -57,15 +57,15 @@ The likes feed already checked flLikesFeeds, since 1/22/23; nothing changed ther
 
 #### 12/5/26; 11:09:53 AM by CC -- 0.8.7
 
-The page a news product makes looks like nbariver.com, the old kind of news product. Dave: "this is my idea of a nicelooking river." With the six rules from nbariver's OPML template in a product's style, the two pages measure the same, element for element.
+The page a news product makes looks like nbariver.com, the old kind of news product. With the six rules from nbariver's OPML template in a product's style, the two pages measure the same, element for element.
 The page's own styles get the rules of the old page's stylesheet, riverclient/styles.css, that they lacked: 18px text, padding inside the river's box, the top of the page 650px wide, the river's indent, and the likes and share icons not shown. Plus the space over each feed's section, which the old page got from river6's stylesheet, and the tagline is the color of the rest of the text, it was gray.
 The XML button is at the top right, as on the old page. It links to the list for the tab you're looking at: FeedLand's OPML for a category, the reading list's own address for a reading list. A tab with more than one category links to the first. The tooltip says which list. Not shown on a phone, as before.
-Nothing changes in the old way of making products, the /newsproduct call and riverclient. Dave: "remember we can't break old news products."
+Nothing changes in the old way of making products, the /newsproduct call and riverclient. Old news products can't break.
 Every product made the new way gets this look the next time its page is made.
 
 #### 12/4/26; 11:49:59 AM by CC -- 0.8.6
 
-On the desktop a news product is a file. config.newsProductsFolder names a folder, newsProducts/ in the data folder, and each .json file in it is a product; the file's name is the product's short name, so daves-news.json is at /products/USERNAME/daves-news/. Make one in a text editor, change it by saving, remove it by deleting the file. Dave: "the editors can live externally. other people can make editors. but setting a standard for the JSON that's what we need to get moving here."
+On the desktop a news product is a file. config.newsProductsFolder names a folder, newsProducts/ in the data folder, and each .json file in it is a product; the file's name is the product's short name, so daves-news.json is at /products/USERNAME/daves-news/. Make one in a text editor, change it by saving, remove it by deleting the file. Editors can live outside FeedLand, and other people can make them; the JSON is the standard.
 The file holds title, description, image, tabs, style, script and flPrivate. No name inside it; the file's name is the name.
 The folder is watched with chokidar. A file that's added or saved is rendered and pushed right away, unless it's private. A file that's deleted comes off the web.
 The page at /products/USERNAME/NAME/ is rendered from the file each time it's loaded. When the file has a mistake in it, the page says what's wrong and on which line.
@@ -83,11 +83,11 @@ Two fixes to news product pages, from Scott's report (feedland2 issue 5). A post
 
 #### 11/8/26; 3:25:53 PM by CC -- 0.8.3
 
-A news product's tab can name more than one category, separated by commas, the way the Categories field in FeedLand's Settings does; the tab shows the feeds of all of them, each feed once. It's an error only when none of the categories has a feed in it, and then the message names them all. getTabFeeds in newsproducts.js. Dave, 11/8/26.
+A news product's tab can name more than one category, separated by commas, the way the Categories field in FeedLand's Settings does; the tab shows the feeds of all of them, each feed once. It's an error only when none of the categories has a feed in it, and then the message names them all. getTabFeeds in newsproducts.js.
 
 #### 11/2/26; 11:25:14 AM by CC -- 0.8.2
 
-The river on a news product page looks exactly like My News in FeedLand, Dave's ruling of 11/2/26. renderRiverHtml in newsproducts.js makes the same elements, with the same class names, as getDivRiverSection and getDivRiverItem in feedlandHome's riverviewer.js, and the page carries riverviewer.css: the feed's icon, name and pubDate over each section, the item's title and text as the feed sent them, the time linked to the item, and the row of icons under it. The icons that need FeedLand and a sign-in are there but dimmed; the headphones work when the item has an enclosure. Titles and text go in as HTML, as they do in My News, which also fixed an &amp; that showed in a description.
+The river on a news product page looks exactly like My News in FeedLand. renderRiverHtml in newsproducts.js makes the same elements, with the same class names, as getDivRiverSection and getDivRiverItem in feedlandHome's riverviewer.js, and the page carries riverviewer.css: the feed's icon, name and pubDate over each section, the item's title and text as the feed sent them, the time linked to the item, and the row of icons under it. The icons that need FeedLand and a sign-in are there but dimmed; the headphones work when the item has an enclosure. Titles and text go in as HTML, as they do in My News, which also fixed an &amp; that showed in a description.
 
 The stylesheet comes from the FeedLand page's own folder when the app carries it (config.pathHomeFolder), copied into the page so it stands on its own; otherwise the page links to config.urlNewsProductRiverStylesheet, new, the copy on the web. config.maxNewsProductItemChars is gone; the text isn't cut any more.
 

@@ -1,6 +1,6 @@
 #### 12/25/26; 12:03:09 PM by CC -- v1.9.9
 
-Small changes in the Tabs pane of the news product dialog, Dave, 12/25/26.
+Small changes in the Tabs pane of the news product dialog.
 
 The two boxes in a row are the same width. The right one was wider, which raised a question.
 
@@ -10,7 +10,7 @@ The number skips 1.9.8, which is the server's.
 
 #### 12/24/26; 1:34:58 PM by CC -- v1.9.7
 
-Two more loose ends on news products, Dave, 12/24/26.
+Two more loose ends on news products.
 
 The sentence at the top of the Tabs pane of the news product dialog says the right column can be more than one category, separated by commas.
 
@@ -18,7 +18,7 @@ The dialog keeps a tab's kind. It used to save every tab as a category tab, whic
 
 #### 12/24/26; 12:28:23 PM by CC -- v1.9.6
 
-Loose ends on news products, Dave, 12/24/26.
+Loose ends on news products.
 
 News products... is in the first menu, under a separator after My news... and My feed list..., in place of My news product... It opens the News products page. It's out of the temporary sub-menu in Tools.
 
@@ -28,7 +28,7 @@ The table on the News products page is as wide as what's in it, where it was 600
 
 #### 12/20/26; 11:17:30 AM by CC -- v1.9.5
 
-The Server versions... command in the system menu is now Software versions... Dave, 12/20/26.
+The Server versions... command in the system menu is now Software versions...
 
 #### 12/19/26; 5:53:53 PM by CC -- v1.9.4
 
@@ -48,7 +48,7 @@ A browser whose saved sign-in isn't valid anymore gets the signed-off home page,
 
 
 
-It happens when the server has no user with the email address the browser saved, or the code it saved isn't that user's. Everyone signed on to the old feedland.org is in that spot when the domain moves to the new server, which gave nobody a code. Dave hit it on que.feedland.org and on his iPad.
+It happens when the server has no user with the email address the browser saved, or the code it saved isn't that user's. Everyone signed on to the old feedland.org is in that spot when the domain moves to the new server, which gave nobody a code. It came up on que.feedland.org, and on an iPad.
 
 
 
@@ -56,11 +56,11 @@ When the server refuses the call for prefs at startup for one of those two reaso
 
 #### 12/19/26; 11:18:30 AM by CC -- v1.9.1
 
-The About FeedLand... command in the system menu is now Server versions... It opens the same dialog. Dave, 12/19/26: the name is more accurate, and it leaves room for a real About dialog.
+The About FeedLand... command in the system menu is now Server versions... It opens the same dialog. The name is more accurate, and it leaves room for a real About dialog.
 
 #### 12/19/26; 11:15:37 AM by CC -- v1.9.0
 
-The version number goes from 0.8.17 to 1.9.0, and nothing else changes. Dave, 12/19/26: the page's number moves up beside the server's, feedland2 1.9.1. They stay separate numbers, and at one point both become 2.0.0.
+The version number goes from 0.8.17 to 1.9.0, and nothing else changes. The page's number moves up beside the server's, feedland2 1.9.1. They stay separate numbers, and at one point both become 2.0.0.
 
 This is the first version FeedLand 2 servers get from S3, at /scripting.com/code/feedland/home/dev/. The shipping config.json reads the page from there since today; before that it read the old page, 0.6.2, from /scripting.com/code/feedland/home/.
 
@@ -86,7 +86,7 @@ This version also carries the wording changes on the News products page made on 
 
 #### 12/2/26; 11:41:20 AM by CC -- v0.8.13
 
-Sign off is disabled in the desktop app. The app has no sign-in, and the command led to the welcome page with Sign up and Sign on, which do nothing useful there. Dave's ruling: disabled, until he reviews the menus. updateIdentityMenuItems grays the menu item and signOffCommand does nothing when the page is in the app (window.feedlandApp is there). On the web both work as before.
+Sign off is disabled in the desktop app. The app has no sign-in, and the command led to the welcome page with Sign up and Sign on, which do nothing useful there. It's disabled until the menus are reviewed. updateIdentityMenuItems grays the menu item and signOffCommand does nothing when the page is in the app (window.feedlandApp is there). On the web both work as before.
 
 #### 11/9/26; 10:06:29 AM by CC -- v0.8.12
 
@@ -122,19 +122,19 @@ News products, round three, the same afternoon: the page and the editor dressed 
 
 #### 11/8/26; 11:47:56 AM by CC -- v0.8.4
 
-News products, round two, from Dave's review of the 11/7 build. The list of your news products is a page now, like Reading lists, at ?newsproducts=true; Tools > News products... goes there. Columns Name, Tabs and When; the name opens the page as readers see it (the local copy for a private product), a pencil after it opens the editor, a trashcan at the end of the row deletes the product after a confirm dialog, and a plus button under the table makes a new one.
+News products, round two, from the review of the 11/7 build. The list of your news products is a page now, like Reading lists, at ?newsproducts=true; Tools > News products... goes there. Columns Name, Tabs and When; the name opens the page as readers see it (the local copy for a private product), a pencil after it opens the editor, a trashcan at the end of the row deletes the product after a confirm dialog, and a plus button under the table makes a new one.
 
 The editor is the one dialog. No title; each tab opens with a sentence saying what you do there, as Settings does. Basic is Title, Description, Short name, Image URL, Private, all in one font. Tabs is laid out like Drummer's attribute editor: a row per tab with the title and the source, a trashcan to remove it, a plus button to add one. The source is typed into a box with your categories and reading lists as suggestions, so a tab can name a category that doesn't exist yet. Advanced has friendlier placeholders. Delete left the editor. Tooltips on the controls.
 
 #### 11/7/26; 7:42:35 PM by CC -- v0.8.3
 
-The News products dialog, redesigned at Dave's ask. The list of products is laid out like the Reading lists page: a table with Name, Tabs and Published. Click the name to edit the product, click the time to open the page. A lock after the name means the product is private, a warning sign means one of its tabs can't be shown; the reason is in the tooltip. The addresses aren't shown any more, and there are no buttons in the rows.
+The News products dialog, redesigned. The list of products is laid out like the Reading lists page: a table with Name, Tabs and Published. Click the name to edit the product, click the time to open the page. A lock after the name means the product is private, a warning sign means one of its tabs can't be shown; the reason is in the tooltip. The addresses aren't shown any more, and there are no buttons in the rows.
 
 The editor has three tabs, like Settings: Basic (short name, title, description, image, private), Tabs (the tabs of the page, add and remove them) and Advanced (CSS and JavaScript). Delete is in the editor's footer, on the left; click it once to be asked, again to do it. Cancel and Save are on the right. All the footer buttons are the same width.
 
 #### 11/2/26; 11:35:57 AM by CC -- v0.8.2
 
-The News products dialog's category menu lists the categories your feeds are actually in, the ones the Cats menu shows, instead of the Categories field in Settings. Dave's ruling 11/2/26. They come from globals.sortedSubs; the dialog asks for the subscription list first, the way the Cats menu does, so it works before the list has loaded.
+The News products dialog's category menu lists the categories your feeds are actually in, the ones the Cats menu shows, instead of the Categories field in Settings. They come from globals.sortedSubs; the dialog asks for the subscription list first, the way the Cats menu does, so it works before the list has loaded.
 
 Goes with feedland 0.8.2, where the river on a published news product page looks exactly like My News: the same elements riverviewer.js makes, and riverviewer.css from this folder, copied into the page.
 
@@ -144,7 +144,7 @@ News products, redesigned. A new command, Tools > New commands for EF > News pro
 
 The server side is feedland 0.8.1 and feedlanddatabase 0.10.1. The rendered page is at /products/owner/name/ on the server, and on the desktop it's pushed to a host on the web.
 
-This is the first change CC made in feedlandHome, 11/1/26. The outline is rendered with misc/renderHome.js in the feedland working folder, which expands the macros the way Dave's build did.
+This is the first change CC made in feedlandHome, 11/1/26. The outline is rendered with misc/renderHome.js in the feedland working folder, which expands the macros the way the old build did.
 
 Fixes, found in the first test in the app: the "Published at" alert and the Delete confirmation were modals opened over this dialog, and landed behind it, invisible. The result of a save or a delete shows above the list now, and Delete asks in the product's own row. The tab title and its menu share a line; the form's input rule had outranked the row's. A long address in the list breaks only where it must.
 
