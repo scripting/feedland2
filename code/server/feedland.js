@@ -1,4 +1,4 @@
-const myVersion = "1.9.8", myProductName = "feedland"; 
+const myVersion = "1.9.10", myProductName = "feedland"; 
 
 exports.start = start; //1/18/23 by DW
 
@@ -876,15 +876,20 @@ function loginWordpressUser (accessToken, theUserInfo, callback) { //10/31/23 by
 
 function getUserInfoWithWordpressToken (token, callback) { //3/23/24 by DW
 	wordpress.getUserInfo (token, function (err, theUserInfo) { //gets us the email address, among other things
-		database.findUserWithEmail (theUserInfo.email, function (flEmailUsed, userRec) { 
-			if (flEmailUsed) {
-				callback (undefined, userRec);
-				}
-			else {
-				const message = "Can't find a user with email address \"" + theUserInfo.email + "\"";
-				callback ({message});
-				}
-			});
+		if (err) { //12/25/26 by CC -- WordPress refused the token, pass its error back
+			callback (err);
+			}
+		else {
+			database.findUserWithEmail (theUserInfo.email, function (flEmailUsed, userRec) {
+				if (flEmailUsed) {
+					database.getUserInfo (userRec.screenname, callback); //12/25/26 by CC -- what /getuserinfo passes back, not the whole row
+					}
+				else {
+					const message = "Can't find a user with email address \"" + theUserInfo.email + "\"";
+					callback ({message});
+					}
+				});
+			}
 		});
 	}
 

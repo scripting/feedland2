@@ -17,6 +17,14 @@
 	"urlWorknotes": "https://github.com/scripting/feedland2/blob/main/code/server/worknotes.md",
 	"items": [
 		{
+			"version": "1.9.10",
+			"when": "2026-12-25T21:36:47.339Z",
+			"worknotesAnchor": "122526-by-cc----1910",
+			"markdown": [
+				"A fix in the call that looks up a user from a WordPress token. It handles a token WordPress refuses, and it returns only the user's public information."
+				]
+			},
+		{
 			"version": "1.9.9",
 			"when": "2026-12-25T17:05:11.925Z",
 			"urlWorknotes": "https://github.com/scripting/feedland2/blob/main/code/home/worknotes.md",

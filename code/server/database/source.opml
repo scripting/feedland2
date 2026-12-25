@@ -29,6 +29,9 @@
 	<body>
 		<outline text="/scripting.com/code/feedland/database/">
 			<outline text="worknotes.md" created="Mon, 27 Jun 2022 15:00:43 GMT">
+				<outline text="#### 12/25/26; 4:34:44 PM by CC -- v1.9.10">
+					<outline text="Only the number changes here, to stay with the server's. The change is in feedland.js, see its worknotes."/>
+					</outline>
 				<outline text="#### 12/24/26; 5:44:32 PM by CC -- v1.9.8">
 					<outline text="createFeedRecordForReadingList: a feed that arrives through a reading list is read, and its items stored, when it's subscribed to. It used to make the feed's record and count the items, but store none of them. The feed had nothing in the river until its turn came up in the rotation, which on a server that reads one feed every 15 seconds was eleven and a half hours."/>
 					<outline text="After the record is saved it calls checkFeedAndItems, the call the OPML import makes for a feed that's new to the database. The feed is read a second time there, that's the price of using the routine that already works."/>
@@ -614,7 +617,7 @@
 					</outline>
 				</outline>
 			<outline text="database.js" created="Mon, 27 Jun 2022 13:56:59 GMT">
-				<outline text="var myProductName = &quot;feedlandDatabase&quot;, myVersion = &quot;1.9.8&quot;;  " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
+				<outline text="var myProductName = &quot;feedlandDatabase&quot;, myVersion = &quot;1.9.10&quot;;  " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
 				<outline text="" created="Mon, 27 Jun 2022 14:09:14 GMT"/>
 				<outline text="exports.start = start; "/>
 				<outline text="exports.addSubscription = addSubscription;"/>

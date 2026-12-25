@@ -17,6 +17,11 @@
 	<body>
 		<outline text="/scripting.com/code/feedland/server/">
 			<outline text="worknotes.md" created="Sun, 03 Jul 2022 17:00:43 GMT">
+				<outline text="#### 12/25/26; 4:34:44 PM by CC -- 1.9.10">
+					<outline text="A fix in getUserInfoWithWordpressToken, the /getuserinfowithwordpresstoken call. It didn't look at the error from WordPress, so a token WordPress refuses stopped the server. Now the error is passed back to the caller."/>
+					<outline text="It also passed back the user's whole record. Now it passes back what /getuserinfo does."/>
+					<outline text="The number skips 1.9.9, which is the page's."/>
+					</outline>
 				<outline text="#### 12/24/26; 5:44:32 PM by CC -- 1.9.8">
 					<outline text="A feed that arrives through a reading list is read, and its items stored, when it's subscribed to. Before, the feed had no items until its turn came up in the rotation. The change is in the database code, see its worknotes."/>
 					</outline>
@@ -454,7 +459,7 @@
 					<outline text="&quot;name&quot;: &quot;feedland2&quot;,"/>
 					<outline text="&quot;description&quot;: &quot;The top level of the FeedLand server, the source code for the NPM feedland package.&quot;," created="Sun, 22 Jan 2023 15:46:22 GMT"/>
 					<outline text="&quot;author&quot;: &quot;Dave Winer &lt;dave@scripting.com&gt;&quot;,"/>
-					<outline text="&quot;version&quot;: &quot;1.9.8&quot;,"/>
+					<outline text="&quot;version&quot;: &quot;1.9.10&quot;,"/>
 					<outline text="&quot;license&quot;: &quot;GPLV2&quot;," created="Wed, 18 Jan 2023 17:19:16 GMT"/>
 					<outline text="&quot;main&quot;: &quot;feedland.js&quot;,"/>
 					<outline text="&quot;files&quot;: [" created="Thu, 24 Feb 2022 17:55:44 GMT">
@@ -500,7 +505,7 @@
 					</outline>
 				</outline>
 			<outline text="feedland.js" created="Thu, 17 Feb 2022 14:26:38 GMT">
-				<outline text="const myVersion = &quot;1.9.8&quot;, myProductName = &quot;feedland&quot;; " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
+				<outline text="const myVersion = &quot;1.9.10&quot;, myProductName = &quot;feedland&quot;; " created="Mon, 03 Feb 2014 03:21:03 GMT" pgfnum="36831"/>
 				<outline text="" created="Wed, 18 Jan 2023 17:15:50 GMT"/>
 				<outline text="exports.start = start; //1/18/23 by DW"/>
 				<outline text="" created="Wed, 24 Nov 2021 15:06:21 GMT"/>
@@ -2158,9 +2163,33 @@
 						<outline text="3/23/24; 7:27:01 PM by DW" created="Sat, 23 Mar 2024 23:27:00 GMT">
 							<outline text="This is part of an experiment. I'm working with an app that gets its wordpress accesstoken with FeedLand as the app. So its accesstokens get us access to FeedLand accounts logged in by the same user. So we trade a WordPress credential for a FeedLand credential." created="Sat, 23 Mar 2024 23:27:01 GMT"/>
 							</outline>
+						<outline text="12/25/26; 4:34:44 PM by CC">
+							<outline text="It checks the error from WordPress. It went on without looking, and with a token WordPress refuses, theUserInfo is undefined and theUserInfo.email stopped the server."/>
+							<outline text="It passes back what /getuserinfo does, through database.getUserInfo, not the whole row from the users table. Nothing calls this but its own test, in api.js."/>
+							</outline>
 						</outline>
 					<outline text="wordpress.getUserInfo (token, function (err, theUserInfo) { //gets us the email address, among other things" created="Sat, 23 Mar 2024 23:18:35 GMT">
-						<outline text="database.findUserWithEmail (theUserInfo.email, function (flEmailUsed, userRec) { " created="Thu, 02 Nov 2023 14:25:12 GMT">
+						<outline text="if (err) { //12/25/26 by CC -- WordPress refused the token, pass its error back">
+							<outline text="callback (err);"/>
+							<outline text="}"/>
+							</outline>
+						<outline text="else {">
+							<outline text="database.findUserWithEmail (theUserInfo.email, function (flEmailUsed, userRec) {">
+								<outline text="if (flEmailUsed) {">
+									<outline text="database.getUserInfo (userRec.screenname, callback); //12/25/26 by CC -- what /getuserinfo passes back, not the whole row"/>
+									<outline text="callback (undefined, userRec);" isComment="true"/>
+									<outline text="}"/>
+									</outline>
+								<outline text="else {">
+									<outline text="const message = &quot;Can't find a user with email address \&quot;&quot; + theUserInfo.email + &quot;\&quot;&quot;;"/>
+									<outline text="callback ({message});"/>
+									<outline text="}"/>
+									</outline>
+								<outline text="});"/>
+								</outline>
+							<outline text="}"/>
+							</outline>
+						<outline text="database.findUserWithEmail (theUserInfo.email, function (flEmailUsed, userRec) { " isComment="true" created="Thu, 02 Nov 2023 14:25:12 GMT">
 							<outline text="if (flEmailUsed) {" created="Sat, 23 Mar 2024 23:22:16 GMT">
 								<outline text="callback (undefined, userRec);" created="Sat, 23 Mar 2024 23:23:20 GMT"/>
 								<outline text="}" created="Sat, 23 Mar 2024 23:22:22 GMT"/>

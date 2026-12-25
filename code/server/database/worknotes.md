@@ -1,3 +1,7 @@
+#### 12/25/26 by CC -- v1.9.10
+
+Only the number changes here, to stay with the server's. The change is in feedland.js, see its worknotes.
+
 #### 12/24/26 by CC -- v1.9.8
 
 createFeedRecordForReadingList: a feed that arrives through a reading list is read, and its items stored, when it's subscribed to. It used to make the feed's record and count the items, but store none of them. The feed had nothing in the river until its turn came up in the rotation, which on a server that reads one feed every 15 seconds was eleven and a half hours.

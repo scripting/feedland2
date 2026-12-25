@@ -1,3 +1,11 @@
+#### 12/25/26 by CC -- 1.9.10
+
+A fix in getUserInfoWithWordpressToken, the /getuserinfowithwordpresstoken call. It didn't look at the error from WordPress, so a token WordPress refuses stopped the server. Now the error is passed back to the caller.
+
+It also passed back the user's whole record. Now it passes back what /getuserinfo does.
+
+The number skips 1.9.9, which is the page's.
+
 #### 12/24/26 by CC -- 1.9.8
 
 A feed that arrives through a reading list is read, and its items stored, when it's subscribed to. Before, the feed had no items until its turn came up in the rotation. The change is in the database code, see its worknotes.
